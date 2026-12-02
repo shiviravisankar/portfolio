@@ -4,10 +4,593 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Red Taxi — Shivi Ravisankar</title>
-<link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link href="assets/reset.css" rel="stylesheet">
-<link href="assets/style.css" rel="stylesheet">
+
+<style>
+/*------------- root -------------*/
+
+:root
+{
+    --bg:#FCFCFC;
+    --text:#000;
+    --text-light:#666;
+    --border:#ECECEC;
+    --border-hover:#D8D8D8;
+    --accent:#E60000;
+    --card-bg:#fff;
+    --image-bg:#14141A;
+
+    --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/*------------- reset -------------*/
+
+*
+{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html
+{
+    scroll-behavior:smooth;
+}
+
+body
+{
+    font-family:"Switzer", -apple-system, BlinkMacSystemFont, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    font-size:16px;
+    line-height:1.6;
+    font-weight:400;
+    letter-spacing:-0.01em;
+    padding:72px 0 64px;
+}
+
+img
+{
+    display:block;
+    width:100%;
+}
+
+a
+{
+    text-decoration:none;
+    color:inherit;
+}
+
+a:focus-visible,
+.primary-button:focus-visible
+{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:4px;
+}
+
+ul
+{
+    list-style:none;
+}
+
+main
+{
+    width:90%;
+    max-width:1680px;
+    margin:0 auto;
+}
+
+/*------------- typography -------------*/
+
+h1
+{
+    font-size:clamp(42px,5vw,68px);
+    font-weight:500;
+    line-height:0.98;
+    letter-spacing:-0.055em;
+    max-width:14ch;
+    margin-bottom:40px;
+}
+
+h2
+{
+    font-size:24px;
+    font-weight:500;
+    letter-spacing:-.04em;
+}
+
+h3
+{
+    font-size:18px;
+    font-weight:500;
+    letter-spacing:-.02em;
+}
+
+p
+{
+    font-size:16px;
+    color:var(--text-light);
+}
+
+.eyebrow
+{
+    font-family:"Geist Mono", monospace;
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:14px;
+}
+
+/*------------- button -------------*/
+
+.primary-button
+{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:12px 18px;
+    border:1px solid var(--border);
+    border-radius:999px;
+    background:#fff;
+    transition:border-color 200ms var(--ease-out), transform 120ms var(--ease-out);
+}
+
+.primary-button:hover
+{
+    border-color:var(--border-hover);
+}
+
+.primary-button:active
+{
+    transform:scale(0.97);
+}
+
+/*==============================================
+  CASE STUDY
+==============================================*/
+
+.case-layout
+{
+    display:grid;
+    grid-template-columns:280px 1fr;
+    gap:100px;
+    align-items:start;
+    margin-top:24px;
+    margin-bottom:120px;
+    animation:fadeUp 600ms var(--ease-out) both;
+}
+
+.case-nav
+{
+    position:sticky;
+    top:72px;
+    display:flex;
+    flex-direction:column;
+}
+
+.case-content
+{
+    min-width:0;
+}
+
+/*------------- nav column -------------*/
+
+.back-link
+{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    width:fit-content;
+    font-family:"Geist Mono", monospace;
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:.02em;
+    color:var(--text-light);
+    margin-bottom:40px;
+    transition:color 200ms var(--ease-out);
+}
+
+.back-link:hover
+{
+    color:var(--accent);
+}
+
+.case-title
+{
+    font-size:clamp(32px,4vw,44px);
+    font-weight:500;
+    line-height:1;
+    letter-spacing:-0.045em;
+    max-width:none;
+    margin-bottom:12px;
+}
+
+.case-subtitle
+{
+    margin-bottom:40px;
+    line-height:1.5;
+}
+
+.case-nav-block
+{
+    margin-bottom:40px;
+}
+
+.case-nav-block:last-child
+{
+    margin-bottom:0;
+}
+
+.case-role
+{
+    max-width:32ch;
+    line-height:1.6;
+}
+
+.case-toc
+{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.case-toc a
+{
+    font-family:"Geist Mono", monospace;
+    font-size:14px;
+    font-weight:400;
+    color:var(--text);
+    transition:color 200ms var(--ease-out);
+}
+
+@media (hover:hover) and (pointer:fine)
+{
+    .case-toc a:hover
+    {
+        color:var(--accent);
+    }
+}
+
+/*------------- cover -------------*/
+
+.case-cover
+{
+    width:100%;
+    aspect-ratio:16 / 9;
+    background:var(--image-bg);
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:80px;
+}
+
+.case-cover img
+{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:top;
+}
+
+/*------------- sections -------------*/
+
+.case-section
+{
+    margin-bottom:72px;
+    scroll-margin-top:96px;
+    max-width:68ch;
+}
+
+.case-section.wide
+{
+    max-width:none;
+}
+
+.case-section.wide > p,
+.case-section.wide > ul
+{
+    max-width:68ch;
+}
+
+.case-section h2
+{
+    font-size:24px;
+    font-weight:500;
+    letter-spacing:-.04em;
+    color:var(--text);
+    margin-bottom:24px;
+}
+
+.case-section p
+{
+    margin-bottom:18px;
+    line-height:1.75;
+}
+
+.case-section p:last-child
+{
+    margin-bottom:0;
+}
+
+.case-section p strong
+{
+    color:#111;
+    font-weight:500;
+}
+
+.case-section p.lead
+{
+    font-size:18px;
+    color:var(--text);
+}
+
+.case-subhead
+{
+    font-family:"Geist Mono", monospace;
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--text);
+    margin:40px 0 16px;
+}
+
+/*------------- lists -------------*/
+
+.case-list
+{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    margin-bottom:18px;
+}
+
+.case-list li
+{
+    position:relative;
+    padding-left:20px;
+    line-height:1.7;
+    color:var(--text-light);
+}
+
+.case-list li::before
+{
+    content:"";
+    position:absolute;
+    left:0;
+    top:.72em;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--accent);
+}
+
+.case-list li strong
+{
+    color:#111;
+    font-weight:500;
+}
+
+/*------------- tables -------------*/
+
+.case-table-wrap
+{
+    width:100%;
+    overflow-x:auto;
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:20px;
+    margin-bottom:24px;
+}
+
+.case-table
+{
+    width:100%;
+    min-width:560px;
+    border-collapse:collapse;
+    font-size:15px;
+    line-height:1.55;
+}
+
+.case-table th
+{
+    text-align:left;
+    font-family:"Geist Mono", monospace;
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--text-light);
+    padding:16px 20px;
+    border-bottom:1px solid var(--border);
+    white-space:nowrap;
+}
+
+.case-table td
+{
+    vertical-align:top;
+    padding:18px 20px;
+    color:var(--text-light);
+    border-bottom:1px solid var(--border);
+}
+
+.case-table tr:last-child td
+{
+    border-bottom:none;
+}
+
+.case-table td:first-child
+{
+    color:#111;
+    font-weight:500;
+    width:22%;
+}
+
+.case-table td.chosen
+{
+    color:#111;
+}
+
+/*------------- craft -------------*/
+
+.craft-grid
+{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:32px;
+    margin-bottom:24px;
+}
+
+.craft-item
+{
+    min-width:0;
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    transition:border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+@media (hover:hover) and (pointer:fine)
+{
+    .craft-item:hover
+    {
+        border-color:var(--border-hover);
+        box-shadow:0 12px 32px -12px rgba(0,0,0,.12);
+        transform:translateY(-2px);
+    }
+}
+
+.craft-image
+{
+    aspect-ratio:4 / 3;
+    width:100%;
+    background:var(--image-bg);
+}
+
+.craft-image img
+{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:top;
+}
+
+.case-section .craft-item p
+{
+    padding:20px;
+    margin-bottom:0;
+    font-size:14px;
+    line-height:1.6;
+    color:var(--text-light);
+}
+
+.case-section .craft-item p strong
+{
+    color:#111;
+    font-weight:500;
+}
+
+/*------------- back to work cta -------------*/
+
+.case-back-cta
+{
+    margin-top:8px;
+}
+
+/*------------- animation -------------*/
+
+@keyframes fadeUp
+{
+    from
+    {
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to
+    {
+        opacity:1;
+        transform:none;
+    }
+}
+
+@keyframes fadeOpacity
+{
+    from { opacity:0; }
+    to { opacity:1; }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    *
+    {
+        animation-duration:0.01ms !important;
+        animation-delay:0ms !important;
+        transition-duration:0.01ms !important;
+    }
+
+    .case-layout
+    {
+        animation:fadeOpacity 200ms ease both;
+    }
+}
+
+/*------------- tablet -------------*/
+
+@media (max-width:1100px)
+{
+    .case-layout
+    {
+        grid-template-columns:1fr;
+        gap:56px;
+    }
+
+    .case-nav
+    {
+        position:static;
+    }
+
+    .case-nav-block
+    {
+        margin-bottom:32px;
+    }
+}
+
+/*------------- mobile -------------*/
+
+@media (max-width:700px)
+{
+    body
+    {
+        padding:28px 0;
+    }
+
+    .case-layout
+    {
+        margin-bottom:80px;
+    }
+
+    .case-cover
+    {
+        margin-bottom:40px;
+    }
+
+    .case-section
+    {
+        margin-bottom:56px;
+    }
+
+    .craft-grid
+    {
+        grid-template-columns:1fr;
+    }
+}
+</style>
 </head>
 <body>
 <main>
@@ -31,7 +614,7 @@ Red Taxi
 </h1>
 
 <p class="case-subtitle">
-Application Redesign
+Moving phone bookings to the app without losing phone riders
 </p>
 
 <div class="case-nav-block">
@@ -39,7 +622,7 @@ Application Redesign
 Role
 </p>
 <p class="case-role">
-Led UX for the app redesign, working alongside a UI lead, reviewing other's work across domains
+UX lead for the redesign. I partnered with a UI lead, and reviewed design work across other domains on the team.
 </p>
 </div>
 
@@ -48,12 +631,14 @@ Led UX for the app redesign, working alongside a UI lead, reviewing other's work
 On This Page
 </p>
 <ul class="case-toc">
-<li><a href="#situation">Situation</a></li>
-<li><a href="#tension">Tension</a></li>
+<li><a href="#context">Situation</a></li>
+<li><a href="#users">Users</a></li>
 <li><a href="#decisions">Decisions</a></li>
-<li><a href="#craft">Craft</a></li>
+<li><a href="#testing">Testing</a></li>
+<li><a href="#details">Craft</a></li>
+<li><a href="#ai">AI in my process</a></li>
 <li><a href="#outcome">Outcome</a></li>
-<li><a href="#reflection">Reflection</a></li>
+<li><a href="#different">Reflection</a></li>
 </ul>
 </div>
 
@@ -67,54 +652,186 @@ On This Page
 <img src="assets/images/case-studies/red-taxi-cover.png" alt="Red Taxi app redesign">
 </div>
 
-<section id="situation" class="case-section">
-<h2>The Situation</h2>
-<p>
-Red Taxi is an established ride-hailing operator across Tamil Nadu, not a new company trying to look credible. It runs a branded fleet instead of drivers' personal cars, trains its drivers directly, and enforces fixed fares with no haggling. Those are real advantages over Ola and Uber. None of it showed up in the app. The interface looked outdated next to national competitors, so a company with more to offer looked less trustworthy than competitors offering less.
-</p>
-<p>
-The business goal was specific: shift bookings from phone calls to the app, without losing the older, less tech-savvy riders who called because they trusted a person on the phone more than a screen.
-</p>
-</section>
+<!-- context -->
 
-<section id="tension" class="case-section">
-<h2>The Tension</h2>
-<p>
-Every choice in this project came back to the same question: how much reassurance should the app show before that reassurance itself starts to feel like a warning sign. Add more visible trust and safety features, and the app risks looking like it's making up for a problem it doesn't have. Simplify the main screen down to what most people do most often, and the features left out of view stop being found by the people who need them.
+<section id="context" class="case-section">
+<h2>Context and Goal</h2>
+<p class="lead">
+I cut the main screen to three destinations, kept one booking flow for personal and corporate riders, and used the research team's moderated testing to decide the details, getting the core booking flow to near-perfect completion.
 </p>
 <p>
-Reuse an existing flow for a new use case, and you avoid building and maintaining a second one, but that new case gets served less precisely. Every decision below was a version of that same trade.
+Red Taxi had the stronger offer: a branded fleet, trained drivers, fixed fares and no haggling. But next to Ola and Uber, its app looked outdated, and that made the company seem less trustworthy than it was.
+</p>
+<p>
+<strong>The business goal:</strong> shift bookings from phone calls to the app, without losing the riders who prefer to call.
+</p>
+<p>
+<strong>What success looks like:</strong> a rider who has always phoned can book a ride in the app on the first try, and the app looks as credible as the service behind it.
 </p>
 </section>
 
-<section id="decisions" class="case-section">
-<h2>The Decisions</h2>
+<!-- users and tension -->
 
-<div class="decision-block">
-<h3>Booking flow over discoverability</h3>
-<p>
-The main screen was reduced to three destinations: Ride, Bookings, Profile. Favourites, Notifications, Booking History, and Help Center all moved into a menu, so the core action of booking a ride would feel as fast and obvious as the brief demanded. Usability testing on the resulting prototype confirmed the trade both ways: booking a local ride landed at near-perfect completion, while several of the features that moved into the menu performed well below that. Users coming from WhatsApp and PhonePe expected those features visible up front. The decision wasn't wrong, it was a real trade against a stated priority, and the testing shows how much it actually cost.
-</p>
+<section id="users" class="case-section wide">
+<h2>Users and Tension</h2>
+
+<div class="case-table-wrap">
+<table class="case-table">
+<thead>
+<tr>
+<th>User</th>
+<th>What they need</th>
+<th>What breaks them</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Existing riders, including older and less tech-savvy users</td>
+<td>A booking flow as easy as a phone call</td>
+<td>Crowded screens; features they can't find</td>
+</tr>
+<tr>
+<td>Corporate account riders</td>
+<td>Book on the company account within its rules: no personal payment methods, no booking for others, no stacking personal coupons</td>
+<td>A separate, unfamiliar flow just for work rides</td>
+</tr>
+</tbody>
+</table>
 </div>
 
-<div class="decision-block">
-<h3>Defending a feature that failed its first test</h3>
-<p>
-The brief's core ask was to move users off the phone and onto the app, so an in-app messaging feature with text and voice notes was added to the ride-accepted screen. On the first test, fewer than half the participants completed it: they mistook the voice note's play button for send, and some existing users found the feature unfamiliar enough that they defaulted to calling anyway, the exact behavior it was meant to reduce. Rather than cut the feature, we changed the color contrast between message types and re-tested. Completion rose to nearly all participants. Keeping it after a failed first round was a bet that the idea was right and the execution needed one more pass.
-</p>
-</div>
-
-<div class="decision-block">
-<h3>One flow, not two, for corporate riders</h3>
-<p>
-Corporate accounts had real different needs: no personal payment methods, no booking rides for someone else on the company's account, no stacking personal coupons. The obvious build is a separate corporate booking flow with its own screens. Instead, a Personal/Corporate switch was added to the existing local, rental, and outstation booking screens, visible only to corporate accounts, which changes the user's context and turns off the options that don't apply. This meant reusing a flow that had already been tested rather than building and maintaining a second one, at the cost of a less tailored corporate experience, no dedicated invoicing screen, no multi-rider handling built into this version.
-</p>
-</div>
-
+<p class="case-subhead">The tensions</p>
+<ul class="case-list">
+<li><strong>Simple vs findable.</strong> A simpler main screen hides features from the people who need them.</li>
+<li><strong>Reassuring vs defensive.</strong> Visible safety features build trust, but too many read as compensating for a problem.</li>
+<li><strong>Reuse vs precision.</strong> Reusing one flow saves build and maintenance effort, but serves new use cases less precisely.</li>
+</ul>
 </section>
 
-<section id="craft" class="case-section">
-<h2>Craft</h2>
+<!-- key decisions -->
+
+<section id="decisions" class="case-section wide">
+<h2>Key Decisions</h2>
+<p>
+Three decisions shaped the redesign. Each traded something away on purpose.
+</p>
+
+<div class="case-table-wrap">
+<table class="case-table">
+<thead>
+<tr>
+<th>Decision</th>
+<th>What I chose</th>
+<th>What I gave up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main screen</td>
+<td class="chosen">Three destinations: Ride, Bookings, Profile. Favourites, Notifications, Booking History and Help Center moved to a menu</td>
+<td>Discoverability of secondary features, in exchange for faster booking</td>
+</tr>
+<tr>
+<td>Corporate rides</td>
+<td class="chosen">A Personal/Corporate switch on local, rental and outstation booking screens, shown only to corporate accounts</td>
+<td>A dedicated invoicing screen and multi-rider handling, deferred from this version</td>
+</tr>
+<tr>
+<td>In-app messaging</td>
+<td class="chosen">Kept text and voice-note messaging after it failed its first test, and reworked the execution</td>
+<td>Time for a second round of design and testing</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>
+The corporate switch is the clearest example: one flow everyone already knows, rather than a separate corporate product to build and maintain.
+</p>
+</section>
+
+<!-- testing -->
+
+<section id="testing" class="case-section wide">
+<h2>What Testing Showed</h2>
+<p>
+After the design phase, the research team ran moderated usability tests on a working prototype with 9 participants: 5 existing Red Taxi users and 4 non-users. Their findings were the input for our design changes. Testing happened outside a live booking context.
+</p>
+
+<div class="case-table-wrap">
+<table class="case-table">
+<thead>
+<tr>
+<th>Area</th>
+<th>Result</th>
+<th>What it told us</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core booking flow</td>
+<td class="chosen">Near-perfect completion</td>
+<td>The three-destination main screen worked</td>
+</tr>
+<tr>
+<td>In-app messaging</td>
+<td class="chosen">Fewer than half completed on the first test; nearly all after a contrast change and re-test</td>
+<td>The idea was right; the execution needed another pass</td>
+</tr>
+<tr>
+<td>Secondary features in the menu</td>
+<td class="chosen">Well below the core flow</td>
+<td>The cost of a simpler main screen was real</td>
+</tr>
+<tr>
+<td>Booking History</td>
+<td class="chosen">Weakest task overall</td>
+<td>Moving it into the menu cost the most here; it needs its own fix</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- A/B -->
+
+<section id="details" class="case-section wide">
+<h2>Details Decided by A/B Tests</h2>
+<p>
+Where two options were close, the research team tested both with participants and we went with their preference.
+</p>
+
+<div class="case-table-wrap">
+<table class="case-table">
+<thead>
+<tr>
+<th>Detail</th>
+<th>Option A</th>
+<th>Option B (chosen)</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Message bubbles</td>
+<td>Solid red</td>
+<td class="chosen">Red and white</td>
+<td>Every participant who saw both preferred it: easier to read, clearer rider vs driver</td>
+</tr>
+<tr>
+<td>Location recalibration</td>
+<td>Small button in a corner</td>
+<td class="chosen">Larger, thumb-reachable button</td>
+<td>Preferred by most participants</td>
+</tr>
+<tr>
+<td>Connecting to driver</td>
+<td>Signal-style icon</td>
+<td class="chosen">Circular loading animation</td>
+<td>Some read the signal icon as a connectivity problem</td>
+</tr>
+</tbody>
+</table>
+</div>
 
 <div class="craft-grid">
 
@@ -122,53 +839,76 @@ Corporate accounts had real different needs: no personal payment methods, no boo
 <div class="craft-image">
 <img src="assets/images/case-studies/red-taxi-messaging.png" alt="Messaging bubble contrast A/B test">
 </div>
-<p><strong>Messaging contrast.</strong> Two versions of the driver messaging screen were tested for bubble color, solid red against red and white. Every participant who saw both preferred the red and white version, citing better readability and a clearer difference between rider and driver messages.</p>
+<p><strong>Message bubbles.</strong> Solid red against red and white, tested on the driver messaging screen.</p>
 </article>
 
 <article class="craft-item">
 <div class="craft-image">
 <img src="assets/images/case-studies/red-taxi-recalibration.png" alt="Location recalibration button A/B test">
 </div>
-<p><strong>Location recalibration.</strong> A larger recalibration button placed within easy thumb reach on the map was preferred by most participants over a smaller corner placement, for both visual prominence and one-handed reachability.</p>
+<p><strong>Location recalibration.</strong> A small corner button against a larger button within thumb reach.</p>
 </article>
 
 <article class="craft-item">
 <div class="craft-image">
 <img src="assets/images/case-studies/red-taxi-connecting.png" alt="Connecting to driver animation A/B test">
 </div>
-<p><strong>Connecting to driver.</strong> A circular loading animation was preferred by most participants over a signal-style icon, which some read as a connectivity indicator rather than a sign that a driver was being assigned.</p>
+<p><strong>Connecting to driver.</strong> A signal-style icon against a circular loading animation.</p>
 </article>
 
 <article class="craft-item">
 <div class="craft-image">
 <img src="assets/images/case-studies/red-taxi-identity.png" alt="Regional visual identity">
 </div>
-<p><strong>Regional visual identity.</strong> The visual identity leaned into Tamil Nadu specifically rather than a generic ride-hailing look, reflecting that Red Taxi isn't trying to scale nationally yet and has real regional trust to draw on.</p>
+<p><strong>Regional identity.</strong> The visual language leans into a Tamil Nadu identity rather than a generic ride-hailing look, so the app feels as local as the service.</p>
 </article>
 
 </div>
+</section>
 
-<p class="craft-followup">
-Across all three tests, the version participants preferred was also the one closer to a pattern they already knew from other apps, rather than a new one they had to learn.
+<!-- AI -->
+
+<section id="ai" class="case-section">
+<h2>AI in My Process</h2>
+<p>
+AI sped up research and analysis; the decisions came from what participants actually did.
 </p>
 
+<ul class="case-list">
+<li><strong>Reading the research.</strong> Fed the research team's findings into Claude to group them by task and flag patterns, then checked every theme against the report before acting on it.</li>
+<li><strong>Design changes.</strong> Used Claude to turn each finding into a set of possible fixes, then chose and refined them with the UI lead.</li>
+<li><strong>Competitor review.</strong> Used AI to map how Ola and Uber structure their main screens and booking flows, as a baseline for the three-destination decision.</li>
+<li><strong>Microcopy.</strong> Generated variants for corporate-switch labels and messaging prompts, then edited them for clarity with less tech-savvy riders in mind.</li>
+</ul>
 </section>
+
+<!-- outcome -->
 
 <section id="outcome" class="case-section">
 <h2>Outcome</h2>
 <p>
-This was validated through moderated usability testing on a working prototype with nine participants, five existing Red Taxi users and four non-users, not live post-launch data. I don't have adoption or booking numbers from a shipped release. What the testing showed: the core booking flow performed close to a perfect score, the messaging feature recovered from a failed first test to a strong second one, and the navigation change produced a specific, measurable cost in four secondary features. Testing happened outside a live booking context, so behaviors tied to real urgency, distraction, or driver interaction may not have fully surfaced. Corporate booking is being rolled out only now, so it wasn't part of this research round and has no usage data yet either.
+The core booking flow reached near-perfect completion in testing, and messaging went from fewer than half completing to nearly all after one round of iteration. There are no booking or adoption numbers from a shipped release yet, and corporate booking is only now rolling out, so it hasn't been tested.
 </p>
+
+<p class="case-subhead">What I'd measure after launch</p>
+<ul class="case-list">
+<li><strong>Share of bookings made in the app vs by phone.</strong> The core business goal.</li>
+<li><strong>First-booking completion for riders who used to call.</strong> Does the app work for phone-first users?</li>
+<li><strong>Menu feature usage, especially Booking History.</strong> Is the simpler main screen costing too much?</li>
+<li><strong>Corporate switch use and errors.</strong> Does one shared flow hold up for corporate riders?</li>
+</ul>
 </section>
 
-<section id="reflection" class="case-section">
+<!-- different -->
+
+<section id="different" class="case-section">
 <h2>Reflection</h2>
-<p>
-The clearest miss, in hindsight, is that Booking History was the weakest-performing task in the entire study and didn't get its own findings page the way Favourites, Notifications, and Help Center did. If I did this again, I'd treat a result that far below the rest as a reason to investigate it on its own, not just a line in a summary table next to features that at least partially worked.
-</p>
-<p>
-The onboarding and emergency-contact flows surfaced a pattern worth carrying into future work: safety features that ask for something upfront, a profile photo, a date of birth, an emergency contact, read as care to some users and as friction or a privacy concern to others, especially women asked for a photo. Assuming that more visible safety features are always better was the wrong instinct. The better version of this app makes those features easy to add later rather than something required before using it at all.
-</p>
+
+<ul class="case-list">
+<li><strong>Treat Booking History as its own finding.</strong> It was the weakest task, and it deserved a proper investigation and fix, not a line in a summary table.</li>
+<li><strong>Make safety opt-in, not a gate.</strong> Upfront requirements like a profile photo, date of birth and an emergency contact read as care to some riders, and as friction or a privacy concern to others, especially women asked for a photo. I'd make safety features easy to add later rather than required before first use.</li>
+<li><strong>Test in a real booking context.</strong> Prototype testing showed what works on the screen; a live context would show what holds up on the street.</li>
+</ul>
 </section>
 
 <a href="index.html" class="primary-button case-back-cta">

@@ -4,10 +4,1087 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SoraCloud — Shivi Ravisankar</title>
-<link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link href="assets/reset.css" rel="stylesheet">
-<link href="assets/style.css" rel="stylesheet">
+<style>
+/*------------- reset -------------*/
+*,*::before,*::after{box-sizing:border-box}
+html,body,h1,h2,h3,p,ul,ol,li,figure,table{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit}
+table{border-spacing:0}
+
+/*------------- root -------------*/
+
+:root
+{
+    --bg:#FCFCFC;
+    --text:#000;
+    --text-light:#666;
+    --border:#ECECEC;
+    --border-hover:#D8D8D8;
+    --accent:#E60000;
+    --card-bg:#fff;
+    --image-bg:#14141A;
+
+    /* strong custom easing curves — built-in CSS easings feel weak */
+    --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/*------------- reset -------------*/
+
+*
+{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html
+{
+    scroll-behavior:smooth;
+}
+
+body
+{
+    font-family: "Switzer", -apple-system, BlinkMacSystemFont, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    font-size:16px;
+    line-height:1.6;
+    font-weight:400;
+    letter-spacing:-0.01em;
+    padding:72px 0 64px;
+}
+
+img
+{
+    display:block;
+    width:100%;
+}
+
+a
+{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* visible keyboard focus — none of the interactive elements had this */
+a:focus-visible,
+.primary-button:focus-visible
+{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:4px;
+}
+
+ul
+{
+    list-style:none;
+}
+
+/*------------- main -------------*/
+
+main
+{
+    width:90%;
+    max-width:1680px;
+    margin:0 auto;
+}
+
+/*------------- typography -------------*/
+
+h1
+{
+    font-size:clamp(42px,5vw,68px);
+    font-weight:500;
+    line-height:0.98;
+    letter-spacing:-0.055em;
+    max-width:14ch;
+    margin-bottom:40px;
+}
+
+h2
+{
+    font-size:24px;
+    font-weight:500;
+    letter-spacing:-.04em;
+}
+
+h3
+{
+    font-size:18px;
+    font-weight:500;
+    letter-spacing:-.02em;
+}
+
+p
+{
+    font-size:16px;
+    color:var(--text-light);
+}
+
+/*------------- handwriting -------------*/
+
+.handwriting
+{
+    position:relative;
+    display:inline-block;
+    font-family:"Borel",cursive;
+    font-size:18px;
+    margin-bottom:18px;
+}
+
+.handwriting .ghost
+{
+    visibility:hidden;
+    display:block;
+}
+
+.handwriting .typed
+{
+    position:absolute;
+    top:0;
+    left:0;
+    white-space:nowrap;
+    background:linear-gradient(
+        90deg,
+        #FFC700,
+        #FF3B6C,
+        #7B5CFF,
+        #3CFCD0
+    );
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+}
+
+/*------------- hero -------------*/
+
+.hero
+{
+    display:grid;
+    grid-template-columns:1.35fr .75fr;
+    gap:120px;
+    align-items:start;
+    margin-top:24px;
+    margin-bottom:120px;
+}
+
+.hero-left
+{
+    max-width:720px;
+}
+
+.intro
+{
+    max-width:54ch;
+    margin-bottom:48px;
+    line-height:1.75;
+}
+
+.hero-actions
+{
+    display:flex;
+    gap:24px;
+    align-items:center;
+}
+
+.hero-actions a
+{
+    font-family:"Geist Mono", monospace;
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:.02em;
+    text-transform:uppercase;
+    /* specify exact property instead of transitioning "all" */
+    transition:color 200ms var(--ease-out);
+}
+
+.hero-actions a:hover
+{
+    color:var(--accent);
+}
+
+/*------------- button -------------*/
+
+.primary-button
+{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:12px 18px;
+    border:1px solid var(--border);
+    border-radius:999px;
+    background:#fff;
+    transition:border-color 200ms var(--ease-out), transform 120ms var(--ease-out);
+}
+
+.primary-button:hover
+{
+    border-color:var(--border-hover);
+}
+
+/* press feedback so it feels like the UI is listening */
+.primary-button:active
+{
+    transform:scale(0.97);
+}
+
+/*------------- right column -------------*/
+
+.hero-right
+{
+    display:flex;
+    flex-direction:column;
+    gap:56px;
+    padding-top:24px;
+}
+
+.eyebrow
+{
+    font-family:"Geist Mono", monospace;
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:14px;
+}
+
+.company h3
+{
+    font-size:22px;
+    font-weight:500;
+    letter-spacing:-.025em;
+}
+
+.clients ul
+{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.clients li
+{
+    font-family:"Geist Mono", monospace;
+    font-size:14px;
+    font-weight:400;
+    color:var(--text);
+    cursor:pointer;
+    /* color only — animating font-weight forces text reflow */
+    transition:color 200ms var(--ease-out);
+}
+
+@media (hover:hover) and (pointer:fine)
+{
+    .clients li:hover
+    {
+        color:var(--accent);
+    }
+}
+
+/*------------- section -------------*/
+
+.section-heading
+{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom:48px;
+}
+
+.section-heading h2
+{
+    font-size:28px;
+    font-weight:500;
+    letter-spacing:-0.045em;
+}
+
+.section-heading p
+{
+    max-width:420px;
+}
+
+/*------------- project grid -------------*/
+
+.projects
+{
+    margin-bottom:140px;
+}
+
+.project-grid
+{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:40px 32px;
+    align-items:stretch;
+}
+
+.project
+{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    transition:border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out), transform 220ms var(--ease-out);
+
+    /* entrance, staggered below per card */
+    opacity:0;
+    transform:translateY(20px);
+    animation:fadeUp 500ms var(--ease-out) forwards;
+}
+
+.project:nth-child(1) { animation-delay:0ms; }
+.project:nth-child(2) { animation-delay:60ms; }
+.project:nth-child(3) { animation-delay:120ms; }
+.project:nth-child(4) { animation-delay:180ms; }
+.project:nth-child(5) { animation-delay:240ms; }
+
+@media (hover:hover) and (pointer:fine)
+{
+    .project:hover
+    {
+        border-color:var(--border-hover);
+        box-shadow:0 12px 32px -12px rgba(0,0,0,.12);
+        transform:translateY(-2px);
+    }
+}
+
+.project-image
+{
+    aspect-ratio:4 / 3;
+    width:100%;
+    min-width:0;
+}
+
+.project-image img
+{
+    width:100%;
+    height:100%;
+    /* "fill" was distorting thumbnails out of aspect ratio */
+    object-fit:cover;
+    display:block;
+}
+
+.project-content
+{
+    display:flex;
+    flex-direction:column;
+    flex:1;
+    padding:28px;
+}
+
+.project-content h3
+{
+    font-size:18px;
+    font-weight:500;
+    line-height:1.2;
+    letter-spacing:-0.02em;
+    margin-bottom:10px;
+    color:#111;
+}
+
+.project-content p
+{
+    font-size:16px;
+    line-height:1.5;
+    color:var(--text-light);
+    overflow-wrap:break-word;
+}
+
+/*------------- footer -------------*/
+
+footer
+{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    padding-top:80px;
+    border-top:1px solid var(--border);
+    margin-bottom:60px;
+}
+
+.footer-left
+{
+    max-width:520px;
+}
+
+.footer-left h2
+{
+    font-size:42px;
+    font-weight:500;
+    line-height:1;
+    letter-spacing:-0.055em;
+}
+
+.footer-right
+{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.footer-right a
+{
+    font-family:"Geist Mono", monospace;
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:.02em;
+    text-transform:uppercase;
+    transition:color 200ms var(--ease-out);
+}
+
+.footer-right a:hover
+{
+    color:var(--accent);
+}
+
+/*------------- iMac -------------*/
+
+@media (min-width:1600px)
+{
+    body
+    {
+        font-size:17px;
+    }
+
+    .hero
+    {
+        gap:160px;
+    }
+
+    .project-grid
+    {
+        gap:36px;
+    }
+}
+
+/*------------- tablet -------------*/
+
+@media (max-width:1100px)
+{
+    .hero
+    {
+        grid-template-columns:1fr;
+        gap:64px;
+    }
+
+    .hero-right
+    {
+        padding-top:0;
+    }
+
+    .project-grid
+    {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .featured
+    {
+        grid-column:span 2;
+    }
+
+    .about-grid
+    {
+        grid-template-columns:1fr;
+        gap:40px;
+    }
+
+    .section-heading
+    {
+        flex-direction:column;
+        align-items:flex-start;
+        gap:16px;
+    }
+
+    footer
+    {
+        flex-direction:column;
+        gap:48px;
+    }
+}
+
+/*------------- mobile -------------*/
+
+@media (max-width:700px)
+{
+    body
+    {
+        padding:28px 0;
+    }
+
+    main
+    {
+        width:90%;
+        margin:0 auto;
+    }
+
+    h1
+    {
+        font-size:42px;
+        max-width:none;
+        /* less negative tracking at smaller size — the desktop value felt cramped here */
+        letter-spacing:-0.035em;
+    }
+
+    .hero
+    {
+        margin-bottom:80px;
+    }
+
+    .hero-actions
+    {
+        flex-wrap:wrap;
+        gap:18px;
+    }
+
+    .project-grid
+    {
+        grid-template-columns:1fr;
+    }
+
+    .featured
+    {
+        grid-column:span 1;
+    }
+
+    .about
+    {
+        padding-top:72px;
+        margin-bottom:80px;
+    }
+
+    .about-grid p
+    {
+        font-size:16px;
+    }
+
+    .footer-left h2
+    {
+        font-size:34px;
+        letter-spacing:-0.04em;
+    }
+}
+
+/*------------- handwriting animation -------------*/
+
+.typed::after
+{
+    content:"";
+    display:inline-block;
+    width:2px;
+    height:18px;
+    margin-left:2px;
+    background:#111;
+    animation:blink .9s infinite;
+}
+
+@keyframes blink
+{
+    0%,
+    45%
+    {
+        opacity:1;
+    }
+
+    50%,
+    100%
+    {
+        opacity:0;
+    }
+}
+
+/*------------- fade in -------------*/
+
+.hero,
+.projects,
+.about,
+footer
+{
+    animation:fadeUp 600ms var(--ease-out) both;
+}
+
+.projects
+{
+    animation-delay:.1s;
+}
+
+.about
+{
+    animation-delay:.2s;
+}
+
+footer
+{
+    animation-delay:.3s;
+}
+
+@keyframes fadeUp
+{
+    from
+    {
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to
+    {
+        opacity:1;
+        transform:none;
+    }
+}
+
+/*------------- reduced motion -------------*/
+
+@media (prefers-reduced-motion: reduce)
+{
+    *
+    {
+        animation-duration:0.01ms !important;
+        animation-delay:0ms !important;
+        transition-duration:0.01ms !important;
+    }
+
+    .project,
+    .hero,
+    .projects,
+    .about,
+    footer
+    {
+        /* keep the opacity fade, drop the movement */
+        animation:fadeOpacity 200ms ease both;
+    }
+}
+
+@keyframes fadeOpacity
+{
+    from { opacity:0; }
+    to { opacity:1; }
+}
+
+/*==============================================
+  CASE STUDY
+  same tokens throughout — no new colors, no new
+  fonts. Reuses .eyebrow, .primary-button, card
+  and hover treatment already defined above.
+==============================================*/
+
+/*------------- layout -------------*/
+
+.case-layout
+{
+    display:grid;
+    grid-template-columns:280px 1fr;
+    gap:100px;
+    align-items:start;
+    margin-top:24px;
+    margin-bottom:120px;
+}
+
+.case-nav
+{
+    position:sticky;
+    top:72px;
+    display:flex;
+    flex-direction:column;
+}
+
+.case-content
+{
+    min-width:0;
+}
+
+/*------------- nav column -------------*/
+
+.back-link
+{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    width:fit-content;
+    font-family:"Geist Mono", monospace;
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:.02em;
+    color:var(--text-light);
+    margin-bottom:40px;
+    transition:color 200ms var(--ease-out);
+}
+
+.back-link:hover
+{
+    color:var(--accent);
+}
+
+.case-title
+{
+    font-size:clamp(32px,4vw,44px);
+    font-weight:500;
+    line-height:1;
+    letter-spacing:-0.045em;
+    max-width:none;
+    margin-bottom:8px;
+}
+
+.case-subtitle
+{
+    margin-bottom:40px;
+}
+
+.case-nav-block
+{
+    margin-bottom:40px;
+}
+
+.case-nav-block:last-child
+{
+    margin-bottom:0;
+}
+
+.case-role
+{
+    max-width:32ch;
+    line-height:1.6;
+}
+
+.case-toc
+{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.case-toc a
+{
+    font-family:"Geist Mono", monospace;
+    font-size:14px;
+    font-weight:400;
+    color:var(--text);
+    transition:color 200ms var(--ease-out);
+}
+
+@media (hover:hover) and (pointer:fine)
+{
+    .case-toc a:hover
+    {
+        color:var(--accent);
+    }
+}
+
+/*------------- cover -------------*/
+
+.case-cover
+{
+    width:100%;
+    aspect-ratio:16 / 9;
+    background:var(--image-bg);
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:80px;
+}
+
+.case-cover img
+{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:top;
+}
+
+/*------------- sections -------------*/
+
+.case-section
+{
+    margin-bottom:72px;
+    scroll-margin-top:96px;
+    max-width:68ch;
+}
+
+.case-section:last-of-type
+{
+    margin-bottom:56px;
+}
+
+.case-section h2
+{
+    font-size:24px;
+    font-weight:500;
+    letter-spacing:-.04em;
+    color:var(--text);
+    margin-bottom:24px;
+}
+
+.case-section p
+{
+    margin-bottom:18px;
+    line-height:1.75;
+}
+
+.case-section p:last-child
+{
+    margin-bottom:0;
+}
+
+/*------------- decisions -------------*/
+
+.decision-block
+{
+    padding-left:24px;
+    border-left:2px solid var(--accent);
+    margin-bottom:32px;
+}
+
+.decision-block:last-child
+{
+    margin-bottom:0;
+}
+
+.decision-block h3
+{
+    font-size:18px;
+    font-weight:500;
+    letter-spacing:-.02em;
+    color:#111;
+    margin-bottom:10px;
+}
+
+.decision-block p
+{
+    line-height:1.75;
+}
+
+/*------------- craft -------------*/
+
+.craft-grid
+{
+    max-width:none;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:32px;
+    margin-bottom:24px;
+}
+
+.craft-item
+{
+    min-width:0;
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    transition:border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+@media (hover:hover) and (pointer:fine)
+{
+    .craft-item:hover
+    {
+        border-color:var(--border-hover);
+        box-shadow:0 12px 32px -12px rgba(0,0,0,.12);
+        transform:translateY(-2px);
+    }
+}
+
+.craft-image
+{
+    aspect-ratio:4 / 3;
+    width:100%;
+    background:var(--image-bg);
+}
+
+.craft-image img
+{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:top;
+}
+
+.craft-item p
+{
+    padding:20px;
+    font-size:14px;
+    line-height:1.6;
+    color:var(--text-light);
+}
+
+.craft-item p strong
+{
+    color:#111;
+    font-weight:500;
+}
+
+.craft-followup
+{
+    max-width:68ch;
+}
+
+/*------------- back to work cta -------------*/
+
+.case-back-cta
+{
+    margin-top:8px;
+}
+
+/*------------- tablet -------------*/
+
+@media (max-width:1100px)
+{
+    .case-layout
+    {
+        grid-template-columns:1fr;
+        gap:56px;
+    }
+
+    .case-nav
+    {
+        position:static;
+    }
+
+    .case-nav-block
+    {
+        margin-bottom:32px;
+    }
+}
+
+/*------------- mobile -------------*/
+
+@media (max-width:700px)
+{
+    .case-layout
+    {
+        margin-bottom:80px;
+    }
+
+    .case-cover
+    {
+        margin-bottom:56px;
+    }
+
+    .case-section
+    {
+        margin-bottom:56px;
+    }
+
+    .craft-grid
+    {
+        grid-template-columns:1fr;
+    }
+
+    .decision-block
+    {
+        padding-left:18px;
+    }
+}
+/*------------- case study: tables, lists, lead (add to end of style.css) -------------*/
+
+.case-section-wide
+{
+    max-width:none;
+}
+
+.case-section-wide > h2,
+.case-section-wide > p
+{
+    max-width:68ch;
+}
+
+.case-lead
+{
+    font-size:18px;
+    line-height:1.6;
+    color:#111;
+}
+
+.case-table-wrap
+{
+    overflow-x:auto;
+    margin:28px 0;
+    border:1px solid var(--border);
+    border-radius:20px;
+    background:var(--card-bg);
+}
+
+.case-table
+{
+    width:100%;
+    min-width:560px;
+    border-collapse:collapse;
+    font-size:14px;
+    line-height:1.6;
+}
+
+.case-table th,
+.case-table td
+{
+    text-align:left;
+    vertical-align:top;
+    padding:16px 20px;
+    border-bottom:1px solid var(--border);
+}
+
+.case-table tr:last-child td
+{
+    border-bottom:none;
+}
+
+.case-table th
+{
+    font-family:"Geist Mono", monospace;
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--text-light);
+}
+
+.case-table td:first-child
+{
+    font-weight:500;
+    color:#111;
+}
+
+.case-table .is-chosen td
+{
+    background:rgba(0,0,0,.03);
+}
+
+.case-list
+{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    margin:0 0 18px;
+    padding-left:20px;
+    list-style:disc;
+}
+
+.case-list li
+{
+    line-height:1.7;
+}
+
+.case-list strong
+{
+    font-weight:500;
+    color:#111;
+}
+
+.case-source
+{
+    font-family:"Geist Mono", monospace;
+    font-size:12px;
+    color:var(--text-light);
+}
+</style>
 </head>
 <body>
 <main>
@@ -31,7 +1108,7 @@ SoraCloud
 </h1>
 
 <p class="case-subtitle">
-AI Workflow Platform
+One console for two opposite users
 </p>
 
 <div class="case-nav-block">
@@ -39,7 +1116,7 @@ AI Workflow Platform
 Role
 </p>
 <p class="case-role">
-Leading the design process end to end, working alongside a senior visual designer.
+Sole UX designer, leading design end to end. I partnered with a senior visual designer who led the UI, and worked closely with the product manager and engineering lead.
 </p>
 </div>
 
@@ -49,9 +1126,11 @@ On This Page
 </p>
 <ul class="case-toc">
 <li><a href="#situation">Situation</a></li>
-<li><a href="#tension">Tension</a></li>
-<li><a href="#decisions">Decisions</a></li>
+<li><a href="#users">Users</a></li>
+<li><a href="#options">Options</a></li>
+<li><a href="#principle">Principle</a></li>
 <li><a href="#craft">Craft</a></li>
+<li><a href="#ai">AI in my process</a></li>
 <li><a href="#outcome">Outcome</a></li>
 <li><a href="#reflection">Reflection</a></li>
 </ul>
@@ -68,87 +1147,236 @@ On This Page
 </div>
 
 <section id="situation" class="case-section">
-<h2>The Situation</h2>
+<h2>Context and Goal</h2>
+<p class="case-lead">
+I set a single interaction principle, depth on demand, that let one console serve a startup CTO and an enterprise data science lead without splitting the product.
+</p>
 <p>
-SoraCloud is a platform for teams running AI workloads on their own GPU infrastructure. Orchestration, model training, and deployment sit in one console instead of three or four separate tools. The product has to work for two different people on the same screens: a startup CTO who wants to deploy a model without learning infrastructure, and a data science lead at a larger org who needs full visibility, cost control, and the ability to allocate resources across teams. I joined as sole UX designer for seven weeks, working with a senior visual designer who led the UI.
+SoraCloud's bet is consolidation: orchestration, model training and deployment in one console, replacing the three or four tools teams juggle to run AI workloads on their own GPUs.
+</p>
+<p>
+That bet only works if the console wins both small teams and larger orgs from day one. For a startup with one product and one timeline, losing either segment shrinks the market the consolidation pitch depends on.
+</p>
+<p>
+<strong>What success looks like:</strong> a startup CTO deploys a first model in a single session, without reading docs or contacting support. A data science lead sees utilization, cost and allocation across teams, and acts on them, without leaving the console. Neither has to be sorted into a role to get there.
 </p>
 </section>
 
-<section id="tension" class="case-section">
-<h2>The Tension</h2>
+<section id="users" class="case-section">
+<h2>Two Users, Opposite Defaults</h2>
 <p>
-Simplify the interface and the data science lead loses control they need. Show everything by default and the startup founder never gets past setup. Separate views for each type of user were not an option for a startup building one product on one timeline. The console had to work for both without splitting into two products.
+The same screens had to default to simple for one user and to full control for the other.
+</p>
+
+<div class="case-table-wrap">
+<table class="case-table">
+<thead>
+<tr><th>User</th><th>What they want</th><th>What breaks them</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Startup CTO</td>
+<td>Deploy a model without learning infrastructure</td>
+<td>Too many choices at setup. They stall before a first deploy.</td>
+</tr>
+<tr>
+<td>Data science lead, larger org</td>
+<td>Full visibility, cost control, cross team resource allocation</td>
+<td>A simplified UI that hides controls. They lose trust in the tool.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>
+The tension: simplify, and the data science lead loses control. Show everything, and the CTO stalls at setup.
+</p>
+
+<p><strong>How we knew</strong></p>
+<ul class="case-list">
+<li><strong>CTOs want an outcome, not infrastructure.</strong> In early conversations, GPU specs, regions and cluster config came up as blockers to getting a model running, not as choices anyone wanted to make. <span class="case-source">Source: founder working sessions.</span></li>
+<li><strong>Data science leads won't adopt what they can't see.</strong> Their concerns centred on visibility, cost and who uses which machines across teams. A simplified console read as a toy. <span class="case-source">Source: founder sessions with the PM.</span></li>
+<li><strong>Existing tools pick one user.</strong> Infrastructure consoles exposed everything up front. Simpler deploy tools hid the controls larger orgs need. Nothing served both. <span class="case-source">Source: competitor teardown.</span></li>
+</ul>
+</section>
+
+<section id="options" class="case-section">
+<h2>Options Explored</h2>
+<p>
+The founders started from a unified platform. My job was to work out how one product could hold both users. I weighed three ways to do it.
+</p>
+
+<div class="case-table-wrap">
+<table class="case-table">
+<thead>
+<tr><th>Option</th><th>What it solves</th><th>Why not</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Two products</td>
+<td>Each user gets a tailored tool</td>
+<td>Doubles the build for a startup on one timeline, and undercuts the consolidation pitch</td>
+</tr>
+<tr>
+<td>Role based views</td>
+<td>Tailored defaults inside one product</td>
+<td>Users must declare a role or experience level up front, and neither persona fits neatly into a box</td>
+</tr>
+<tr class="is-chosen">
+<td>One console, progressive depth (chosen)</td>
+<td>One product, simple defaults, depth reachable in place</td>
+<td>Risk: advanced users pay a small click cost to reach controls</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>
+I chose progressive depth because it removed the need to sort anyone, and kept every control in the product.
 </p>
 </section>
 
-<section id="decisions" class="case-section">
-<h2>The Decisions</h2>
+<section id="principle" class="case-section">
+<h2>The Principle: Depth on Demand</h2>
+<p>
+What someone opens decides what they see. Three rules made this concrete enough to apply to any screen.
+</p>
 
 <div class="decision-block">
-<h3>One console, not two products</h3>
+<h3>1. Simple by default</h3>
 <p>
-The client had already decided against siloed tools before I joined: orchestration, training, and deployment would live in one platform. That set the direction, but it also raised the actual design problem. One console still had to serve two people with opposite defaults, and role based views that showed each of them a separate app were not realistic for a team building a single product on a short timeline.
+Nothing asks the user to declare a role or expertise.
 </p>
 </div>
 
 <div class="decision-block">
-<h3>Depth on demand instead of asking who you are</h3>
+<h3>2. Depth stays in place</h3>
 <p>
-Rather than ask a user to declare their experience level up front, I built every screen so that what someone chooses to open decides how much they see. Nobody is sorted into a role. A user who never touches an advanced option never has to think about it. A user who needs that control gets to it in a couple of clicks, on the same screen, without switching modes or products. This single principle, applied consistently, is what let one console hold both users.
+Advanced controls sit on the same screen, a couple of clicks away. There is no mode or product switch.
 </p>
 </div>
 
+<div class="decision-block">
+<h3>3. Actions follow intent</h3>
+<p>
+Controls that change state appear only when the user has picked something to act on.
+</p>
+</div>
+
+<p>
+These rules gave the visual designer and engineering one test for every new screen: does it default simple, and is the depth one step away?
+</p>
 </section>
 
-<section id="craft" class="case-section">
-<h2>Craft</h2>
+<section id="craft" class="case-section case-section-wide">
+<h2>Applying It Across Four Surfaces</h2>
+<p>
+The same principle runs through setup, deployment, monitoring and workflow selection.
+</p>
 
 <div class="craft-grid">
 
 <article class="craft-item">
 <div class="craft-image">
-<img src="assets/images/case-studies/soracloud-setup.png" alt="Add machine flow">
+<img src="assets/images/case-studies/soracloud-setup.png" alt="Add machine flow" loading="lazy">
 </div>
-<p><strong>Machine setup, reduced to one command.</strong> Adding a machine could have been a form asking for GPU specs, region, and cluster config. Instead it is a single install script with a token. Someone who already knows their infrastructure does not need to be walked through fields they could fill in blind.</p>
+<p><strong>Machine setup.</strong> One install script and a token replaced a form for GPU specs, region and cluster config. Setup is where the CTO stalls.</p>
 </article>
 
 <article class="craft-item">
 <div class="craft-image">
-<img src="assets/images/case-studies/soracloud-deploy.png" alt="Deploy model, simple and advanced modes">
+<img src="assets/images/case-studies/soracloud-deploy.png" alt="Deploy model, simple and advanced modes" loading="lazy">
 </div>
-<p><strong>Three levels of detail on one deploy screen.</strong> Simple mode has four fields. Advanced mode adds model and deployment parameters. Autoscaling sits behind its own checkbox inside Advanced, revealing instance counts and target utilization only once it's checked. Each level has to be opened on purpose.</p>
+<p><strong>Deploy.</strong> Simple mode has four fields. Advanced adds model and deployment parameters, and an autoscaling checkbox reveals instance counts and target utilization. Three levels, each opened only by an explicit choice.</p>
 </article>
 
 <article class="craft-item">
 <div class="craft-image">
-<img src="assets/images/case-studies/soracloud-machines.png" alt="Machines monitoring table">
+<img src="assets/images/case-studies/soracloud-machines.png" alt="Machines monitoring table" loading="lazy">
 </div>
-<p><strong>A monitoring table that stays plain until there's a reason to act.</strong> By default it's a read only list. Filters narrow it as you use them. Move, drain, and remove don't appear as buttons until you select a row.</p>
+<p><strong>Machines table.</strong> Read only, with filters. Move, drain and remove appear when a row is selected, so there is full visibility without destructive actions beside every row.</p>
 </article>
 
 <article class="craft-item">
 <div class="craft-image">
-<img src="assets/images/case-studies/soracloud-recipes.png" alt="Recipes library">
+<img src="assets/images/case-studies/soracloud-recipes.png" alt="Recipes library" loading="lazy">
 </div>
-<p><strong>Assembled workflows, given a name instead of exposed parts.</strong> Recipes like PodScribe or AutoUnderwriter package a model plus retrieval plus whatever else is needed under one name and a short description, for someone who wants a working result on day one.</p>
+<p><strong>Recipes library.</strong> Named workflows like PodScribe and AutoUnderwriter bundle a model, retrieval and other components. The components stay inspectable underneath. Users who want an outcome get a working result on day one.</p>
 </article>
 
 </div>
 
+<div class="case-table-wrap">
+<table class="case-table">
+<thead>
+<tr><th>Surface</th><th>Default (CTO)</th><th>Depth on demand (DS lead)</th><th>Why</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Machine setup</td>
+<td>One install script and a token</td>
+<td>None needed</td>
+<td>Replaced a form for GPU specs, region and cluster config. Setup is where the CTO stalls.</td>
+</tr>
+<tr>
+<td>Deploy</td>
+<td>Simple mode: four fields</td>
+<td>Advanced adds model and deployment parameters. An autoscaling checkbox reveals instance counts and target utilization.</td>
+<td>Three levels, each opened only by an explicit choice</td>
+</tr>
+<tr>
+<td>Machines table</td>
+<td>Read only, with filters</td>
+<td>Move, drain and remove appear when a row is selected</td>
+<td>Full visibility, without destructive actions beside every row</td>
+</tr>
+<tr>
+<td>Recipes library</td>
+<td>Named workflows (PodScribe, AutoUnderwriter) bundling model, retrieval and components</td>
+<td>Components stay inspectable underneath</td>
+<td>A working result on day one for users who want an outcome, not assembly</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</section>
+
+<section id="ai" class="case-section">
+<h2>How I Used AI in My Process</h2>
+<p>
+AI sped up the work around the design. Decisions and validation stayed with me, the PM and the engineering lead.
+</p>
+<ul class="case-list">
+<li><strong>Synthesis.</strong> I fed founder session notes into Claude to cluster needs by persona, then checked each cluster against the raw notes.</li>
+<li><strong>Competitor teardown.</strong> I used AI to map how existing GPU and MLOps consoles handle setup, deployment and monitoring, then verified the key flows hands on.</li>
+<li><strong>Stress testing the principle.</strong> I asked AI to argue against depth on demand from each persona's point of view, and took the risks it raised to the PM and engineering lead.</li>
+<li><strong>Content and edge cases.</strong> I generated field labels, helper text and error states for the deploy flow, then edited them for accuracy and tone.</li>
+<li><strong>Prototyping.</strong> I built a clickable deploy prototype, simple to advanced to autoscaling, to walk the team through each level before handoff.</li>
+</ul>
 </section>
 
 <section id="outcome" class="case-section">
-<h2>Outcome</h2>
+<h2>Outcome and What I'd Measure</h2>
 <p>
-This was a pre launch handoff for a startup still in stealth. There's no usage data or adoption numbers to share yet. What this case study shows is the design decisions and the screens they produced, not performance data.
+I handed off the full design before launch. The company is still in stealth, so there is no usage data yet.
 </p>
+<p><strong>What I'd measure after launch</strong></p>
+<ul class="case-list">
+<li><strong>Time to first deploy</strong> for new teams: does the simple path work for CTOs?</li>
+<li><strong>Share of deploys using Advanced or autoscaling:</strong> do power users find the depth?</li>
+<li><strong>Recipe to deployment rate:</strong> do Recipes deliver the day one result?</li>
+<li><strong>Setup related support requests:</strong> does the script and token flow hold up?</li>
+</ul>
 </section>
 
 <section id="reflection" class="case-section">
-<h2>Reflection</h2>
-<p>
-The client came in already wanting one unified console, so that decision was made before the project started. What was left to solve was how to build one interface for two users with opposite needs, without either of them feeling like an afterthought. The answer wasn't a single clever screen. It was applying the same principle, optional depth, consistently across setup, deployment, monitoring, and workflow selection.
-</p>
+<h2>What I'd Do Differently</h2>
+<ul class="case-list">
+<li><strong>Test the click cost.</strong> I'd validate with data science leads whether "a couple of clicks away" slows daily use, and consider remembering each user's last used depth.</li>
+<li><strong>Design AI failure states earlier.</strong> Failed or stuck runs, runaway GPU spend and Recipe output quality need as much care as the happy path.</li>
+<li><strong>Agree on metrics before handoff.</strong> Setting success targets with the founders would have given this work a post launch story.</li>
+</ul>
 </section>
 
 <a href="index.html" class="primary-button case-back-cta">

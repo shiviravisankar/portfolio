@@ -4,10 +4,1289 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Advisory AI — Shivi Ravisankar</title>
-<link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Borel&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link href="assets/reset.css" rel="stylesheet">
-<link href="assets/style.css" rel="stylesheet">
+<style>
+/* --- SAFE RESET --- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/*------------- root -------------*/
+
+:root
+{
+    --bg:#FCFCFC;
+    --text:#000;
+    --text-light:#666;
+    --border:#ECECEC;
+    --border-hover:#D8D8D8;
+    --accent:#E60000;
+    --card-bg:#fff;
+    --image-bg:#14141A;
+
+    /* strong custom easing curves — built-in CSS easings feel weak */
+    --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/*------------- reset -------------*/
+
+*
+{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html
+{
+    scroll-behavior:smooth;
+}
+
+body
+{
+    font-family: "Switzer", -apple-system, BlinkMacSystemFont, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    font-size:16px;
+    line-height:1.6;
+    font-weight:400;
+    letter-spacing:-0.01em;
+    padding:72px 0 64px;
+}
+
+img
+{
+    display:block;
+    width:100%;
+}
+
+a
+{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* visible keyboard focus — none of the interactive elements had this */
+a:focus-visible,
+.primary-button:focus-visible
+{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:4px;
+}
+
+ul
+{
+    list-style:none;
+}
+
+/*------------- main -------------*/
+
+main
+{
+    width:90%;
+    max-width:1680px;
+    margin:0 auto;
+}
+
+/*------------- typography -------------*/
+
+h1
+{
+    font-size:clamp(42px,5vw,68px);
+    font-weight:500;
+    line-height:0.98;
+    letter-spacing:-0.055em;
+    max-width:14ch;
+    margin-bottom:40px;
+}
+
+h2
+{
+    font-size:24px;
+    font-weight:500;
+    letter-spacing:-.04em;
+}
+
+h3
+{
+    font-size:18px;
+    font-weight:500;
+    letter-spacing:-.02em;
+}
+
+p
+{
+    font-size:16px;
+    color:var(--text-light);
+}
+
+/*------------- handwriting -------------*/
+
+.handwriting
+{
+    position:relative;
+    display:inline-block;
+    font-family:"Borel",cursive;
+    font-size:18px;
+    margin-bottom:18px;
+}
+
+.handwriting .ghost
+{
+    visibility:hidden;
+    display:block;
+}
+
+.handwriting .typed
+{
+    position:absolute;
+    top:0;
+    left:0;
+    white-space:nowrap;
+    background:linear-gradient(
+        90deg,
+        #FFC700,
+        #FF3B6C,
+        #7B5CFF,
+        #3CFCD0
+    );
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+}
+
+/*------------- hero -------------*/
+
+.hero
+{
+    display:grid;
+    grid-template-columns:1.35fr .75fr;
+    gap:120px;
+    align-items:start;
+    margin-top:24px;
+    margin-bottom:120px;
+}
+
+.hero-left
+{
+    max-width:720px;
+}
+
+.intro
+{
+    max-width:54ch;
+    margin-bottom:48px;
+    line-height:1.75;
+}
+
+.hero-actions
+{
+    display:flex;
+    gap:24px;
+    align-items:center;
+}
+
+.hero-actions a
+{
+    font-family:"Geist Mono", monospace;
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:.02em;
+    text-transform:uppercase;
+    /* specify exact property instead of transitioning "all" */
+    transition:color 200ms var(--ease-out);
+}
+
+.hero-actions a:hover
+{
+    color:var(--accent);
+}
+
+/*------------- button -------------*/
+
+.primary-button
+{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:12px 18px;
+    border:1px solid var(--border);
+    border-radius:999px;
+    background:#fff;
+    transition:border-color 200ms var(--ease-out), transform 120ms var(--ease-out);
+}
+
+.primary-button:hover
+{
+    border-color:var(--border-hover);
+}
+
+/* press feedback so it feels like the UI is listening */
+.primary-button:active
+{
+    transform:scale(0.97);
+}
+
+/*------------- right column -------------*/
+
+.hero-right
+{
+    display:flex;
+    flex-direction:column;
+    gap:56px;
+    padding-top:24px;
+}
+
+.eyebrow
+{
+    font-family:"Geist Mono", monospace;
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:14px;
+}
+
+.company h3
+{
+    font-size:22px;
+    font-weight:500;
+    letter-spacing:-.025em;
+}
+
+.clients ul
+{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.clients li
+{
+    font-family:"Geist Mono", monospace;
+    font-size:14px;
+    font-weight:400;
+    color:var(--text);
+    cursor:pointer;
+    /* color only — animating font-weight forces text reflow */
+    transition:color 200ms var(--ease-out);
+}
+
+@media (hover:hover) and (pointer:fine)
+{
+    .clients li:hover
+    {
+        color:var(--accent);
+    }
+}
+
+/*------------- section -------------*/
+
+.section-heading
+{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom:48px;
+}
+
+.section-heading h2
+{
+    font-size:28px;
+    font-weight:500;
+    letter-spacing:-0.045em;
+}
+
+.section-heading p
+{
+    max-width:420px;
+}
+
+/*------------- project grid -------------*/
+
+.projects
+{
+    margin-bottom:140px;
+}
+
+.project-grid
+{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:40px 32px;
+    align-items:stretch;
+}
+
+.project
+{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    transition:border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out), transform 220ms var(--ease-out);
+
+    /* entrance, staggered below per card */
+    opacity:0;
+    transform:translateY(20px);
+    animation:fadeUp 500ms var(--ease-out) forwards;
+}
+
+.project:nth-child(1) { animation-delay:0ms; }
+.project:nth-child(2) { animation-delay:60ms; }
+.project:nth-child(3) { animation-delay:120ms; }
+.project:nth-child(4) { animation-delay:180ms; }
+.project:nth-child(5) { animation-delay:240ms; }
+
+@media (hover:hover) and (pointer:fine)
+{
+    .project:hover
+    {
+        border-color:var(--border-hover);
+        box-shadow:0 12px 32px -12px rgba(0,0,0,.12);
+        transform:translateY(-2px);
+    }
+}
+
+.project-image
+{
+    aspect-ratio:4 / 3;
+    width:100%;
+    min-width:0;
+}
+
+.project-image img
+{
+    width:100%;
+    height:100%;
+    /* "fill" was distorting thumbnails out of aspect ratio */
+    object-fit:cover;
+    display:block;
+}
+
+.project-content
+{
+    display:flex;
+    flex-direction:column;
+    flex:1;
+    padding:28px;
+}
+
+.project-content h3
+{
+    font-size:18px;
+    font-weight:500;
+    line-height:1.2;
+    letter-spacing:-0.02em;
+    margin-bottom:10px;
+    color:#111;
+}
+
+.project-content p
+{
+    font-size:16px;
+    line-height:1.5;
+    color:var(--text-light);
+    overflow-wrap:break-word;
+}
+
+/*------------- footer -------------*/
+
+footer
+{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    padding-top:80px;
+    border-top:1px solid var(--border);
+    margin-bottom:60px;
+}
+
+.footer-left
+{
+    max-width:520px;
+}
+
+.footer-left h2
+{
+    font-size:42px;
+    font-weight:500;
+    line-height:1;
+    letter-spacing:-0.055em;
+}
+
+.footer-right
+{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.footer-right a
+{
+    font-family:"Geist Mono", monospace;
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:.02em;
+    text-transform:uppercase;
+    transition:color 200ms var(--ease-out);
+}
+
+.footer-right a:hover
+{
+    color:var(--accent);
+}
+
+/*------------- iMac -------------*/
+
+@media (min-width:1600px)
+{
+    body
+    {
+        font-size:17px;
+    }
+
+    .hero
+    {
+        gap:160px;
+    }
+
+    .project-grid
+    {
+        gap:36px;
+    }
+}
+
+/*------------- tablet -------------*/
+
+@media (max-width:1100px)
+{
+    .hero
+    {
+        grid-template-columns:1fr;
+        gap:64px;
+    }
+
+    .hero-right
+    {
+        padding-top:0;
+    }
+
+    .project-grid
+    {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .featured
+    {
+        grid-column:span 2;
+    }
+
+    .about-grid
+    {
+        grid-template-columns:1fr;
+        gap:40px;
+    }
+
+    .section-heading
+    {
+        flex-direction:column;
+        align-items:flex-start;
+        gap:16px;
+    }
+
+    footer
+    {
+        flex-direction:column;
+        gap:48px;
+    }
+}
+
+/*------------- mobile -------------*/
+
+@media (max-width:700px)
+{
+    body
+    {
+        padding:28px 0;
+    }
+
+    main
+    {
+        width:90%;
+        margin:0 auto;
+    }
+
+    h1
+    {
+        font-size:42px;
+        max-width:none;
+        /* less negative tracking at smaller size — the desktop value felt cramped here */
+        letter-spacing:-0.035em;
+    }
+
+    .hero
+    {
+        margin-bottom:80px;
+    }
+
+    .hero-actions
+    {
+        flex-wrap:wrap;
+        gap:18px;
+    }
+
+    .project-grid
+    {
+        grid-template-columns:1fr;
+    }
+
+    .featured
+    {
+        grid-column:span 1;
+    }
+
+    .about
+    {
+        padding-top:72px;
+        margin-bottom:80px;
+    }
+
+    .about-grid p
+    {
+        font-size:16px;
+    }
+
+    .footer-left h2
+    {
+        font-size:34px;
+        letter-spacing:-0.04em;
+    }
+}
+
+/*------------- handwriting animation -------------*/
+
+.typed::after
+{
+    content:"";
+    display:inline-block;
+    width:2px;
+    height:18px;
+    margin-left:2px;
+    background:#111;
+    animation:blink .9s infinite;
+}
+
+@keyframes blink
+{
+    0%,
+    45%
+    {
+        opacity:1;
+    }
+
+    50%,
+    100%
+    {
+        opacity:0;
+    }
+}
+
+/*------------- fade in -------------*/
+
+.hero,
+.projects,
+.about,
+footer
+{
+    animation:fadeUp 600ms var(--ease-out) both;
+}
+
+.projects
+{
+    animation-delay:.1s;
+}
+
+.about
+{
+    animation-delay:.2s;
+}
+
+footer
+{
+    animation-delay:.3s;
+}
+
+@keyframes fadeUp
+{
+    from
+    {
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to
+    {
+        opacity:1;
+        transform:none;
+    }
+}
+
+/*------------- reduced motion -------------*/
+
+@media (prefers-reduced-motion: reduce)
+{
+    *
+    {
+        animation-duration:0.01ms !important;
+        animation-delay:0ms !important;
+        transition-duration:0.01ms !important;
+    }
+
+    .project,
+    .hero,
+    .projects,
+    .about,
+    footer
+    {
+        /* keep the opacity fade, drop the movement */
+        animation:fadeOpacity 200ms ease both;
+    }
+}
+
+@keyframes fadeOpacity
+{
+    from { opacity:0; }
+    to { opacity:1; }
+}
+
+/*==============================================
+  CASE STUDY
+  same tokens throughout — no new colors, no new
+  fonts. Reuses .eyebrow, .primary-button, card
+  and hover treatment already defined above.
+==============================================*/
+
+/*------------- layout -------------*/
+
+.case-layout
+{
+    display:grid;
+    grid-template-columns:280px 1fr;
+    gap:100px;
+    align-items:start;
+    margin-top:24px;
+    margin-bottom:120px;
+}
+
+.case-nav
+{
+    position:sticky;
+    top:72px;
+    display:flex;
+    flex-direction:column;
+}
+
+.case-content
+{
+    min-width:0;
+}
+
+/*------------- nav column -------------*/
+
+.back-link
+{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    width:fit-content;
+    font-family:"Geist Mono", monospace;
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:.02em;
+    color:var(--text-light);
+    margin-bottom:40px;
+    transition:color 200ms var(--ease-out);
+}
+
+.back-link:hover
+{
+    color:var(--accent);
+}
+
+.case-title
+{
+    font-size:clamp(32px,4vw,44px);
+    font-weight:500;
+    line-height:1;
+    letter-spacing:-0.045em;
+    max-width:none;
+    margin-bottom:8px;
+}
+
+.case-subtitle
+{
+    margin-bottom:40px;
+}
+
+.case-nav-block
+{
+    margin-bottom:40px;
+}
+
+.case-nav-block:last-child
+{
+    margin-bottom:0;
+}
+
+.case-role
+{
+    max-width:32ch;
+    line-height:1.6;
+}
+
+.case-toc
+{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.case-toc a
+{
+    font-family:"Geist Mono", monospace;
+    font-size:14px;
+    font-weight:400;
+    color:var(--text);
+    transition:color 200ms var(--ease-out);
+}
+
+@media (hover:hover) and (pointer:fine)
+{
+    .case-toc a:hover
+    {
+        color:var(--accent);
+    }
+}
+
+/*------------- cover -------------*/
+
+.case-cover
+{
+    width:100%;
+    aspect-ratio:16 / 9;
+    background:var(--image-bg);
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:80px;
+}
+
+.case-cover img
+{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:top;
+}
+
+/*------------- sections -------------*/
+
+.case-section
+{
+    margin-bottom:72px;
+    scroll-margin-top:96px;
+    max-width:68ch;
+}
+
+.case-section:last-of-type
+{
+    margin-bottom:56px;
+}
+
+.case-section h2
+{
+    font-size:24px;
+    font-weight:500;
+    letter-spacing:-.04em;
+    color:var(--text);
+    margin-bottom:24px;
+}
+
+.case-section p
+{
+    margin-bottom:18px;
+    line-height:1.75;
+}
+
+.case-section p:last-child
+{
+    margin-bottom:0;
+}
+
+/*------------- decisions -------------*/
+
+.decision-block
+{
+    padding-left:24px;
+    border-left:2px solid var(--accent);
+    margin-bottom:32px;
+}
+
+.decision-block:last-child
+{
+    margin-bottom:0;
+}
+
+.decision-block h3
+{
+    font-size:18px;
+    font-weight:500;
+    letter-spacing:-.02em;
+    color:#111;
+    margin-bottom:10px;
+}
+
+.decision-block p
+{
+    line-height:1.75;
+}
+
+/*------------- craft -------------*/
+
+.craft-grid
+{
+    max-width:none;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:32px;
+    margin-bottom:24px;
+}
+
+.craft-item
+{
+    min-width:0;
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    transition:border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+@media (hover:hover) and (pointer:fine)
+{
+    .craft-item:hover
+    {
+        border-color:var(--border-hover);
+        box-shadow:0 12px 32px -12px rgba(0,0,0,.12);
+        transform:translateY(-2px);
+    }
+}
+
+.craft-image
+{
+    aspect-ratio:4 / 3;
+    width:100%;
+    background:var(--image-bg);
+}
+
+.craft-image img
+{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:top;
+}
+
+.craft-item p
+{
+    padding:20px;
+    font-size:14px;
+    line-height:1.6;
+    color:var(--text-light);
+}
+
+.craft-item p strong
+{
+    color:#111;
+    font-weight:500;
+}
+
+.craft-followup
+{
+    max-width:68ch;
+}
+
+/*------------- back to work cta -------------*/
+
+.case-back-cta
+{
+    margin-top:8px;
+}
+
+/*------------- tablet -------------*/
+
+@media (max-width:1100px)
+{
+    .case-layout
+    {
+        grid-template-columns:1fr;
+        gap:56px;
+    }
+
+    .case-nav
+    {
+        position:static;
+    }
+
+    .case-nav-block
+    {
+        margin-bottom:32px;
+    }
+}
+
+/*------------- mobile -------------*/
+
+@media (max-width:700px)
+{
+    .case-layout
+    {
+        margin-bottom:80px;
+    }
+
+    .case-cover
+    {
+        margin-bottom:56px;
+    }
+
+    .case-section
+    {
+        margin-bottom:56px;
+    }
+
+    .craft-grid
+    {
+        grid-template-columns:1fr;
+    }
+
+    .decision-block
+    {
+        padding-left:18px;
+    }
+}
+
+
+
+/*------------- case study: revised content components -------------*/
+
+.case-section.wide
+{
+    max-width:none;
+}
+
+.case-section.wide > p,
+.case-section.wide > .case-list,
+.case-section.wide > .case-rules,
+.case-section.wide > .case-callout
+{
+    max-width:68ch;
+}
+
+.case-section h2 + .case-intro
+{
+    margin-top:-8px;
+}
+
+/* lead block: role + one line summary */
+
+.case-lead
+{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    padding:28px;
+    margin-bottom:80px;
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:20px;
+}
+
+.case-lead p:not(.eyebrow)
+{
+    font-size:16px;
+    line-height:1.65;
+    color:var(--text);
+}
+
+/* callouts */
+
+.case-callout
+{
+    padding-left:24px;
+    border-left:2px solid var(--accent);
+    margin:32px 0;
+}
+
+.case-callout .eyebrow
+{
+    margin-bottom:8px;
+}
+
+.case-callout p:not(.eyebrow)
+{
+    margin-bottom:0;
+    color:var(--text);
+    line-height:1.7;
+}
+
+.case-callout.question p:not(.eyebrow)
+{
+    font-size:20px;
+    font-weight:500;
+    letter-spacing:-.03em;
+    line-height:1.4;
+}
+
+/* tables */
+
+.case-table-wrap
+{
+    width:100%;
+    overflow-x:auto;
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:20px;
+    margin:32px 0;
+}
+
+.case-table
+{
+    width:100%;
+    min-width:560px;
+    border-collapse:collapse;
+    text-align:left;
+}
+
+.case-table th
+{
+    font-family:"Geist Mono", monospace;
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--text-light);
+    padding:16px 24px;
+    border-bottom:1px solid var(--border);
+    white-space:nowrap;
+}
+
+.case-table td
+{
+    font-size:15px;
+    line-height:1.55;
+    color:var(--text-light);
+    padding:18px 24px;
+    vertical-align:top;
+    border-bottom:1px solid var(--border);
+}
+
+.case-table tr:last-child td
+{
+    border-bottom:0;
+}
+
+.case-table td:first-child
+{
+    color:#111;
+    font-weight:500;
+    letter-spacing:-.01em;
+}
+
+.case-table tr.is-chosen td
+{
+    color:var(--text);
+    background:#FFF7F7;
+}
+
+.case-table tr.is-chosen td:first-child
+{
+    box-shadow:inset 2px 0 0 var(--accent);
+}
+
+.case-table .tag
+{
+    display:block;
+    font-family:"Geist Mono", monospace;
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-top:6px;
+}
+
+/* numbered rules */
+
+.case-rules
+{
+    list-style:none;
+    counter-reset:rule;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    margin:24px 0;
+}
+
+.case-rules li
+{
+    counter-increment:rule;
+    position:relative;
+    padding-left:44px;
+    color:var(--text-light);
+    line-height:1.7;
+}
+
+.case-rules li::before
+{
+    content:counter(rule);
+    position:absolute;
+    left:0;
+    top:2px;
+    width:26px;
+    height:26px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:"Geist Mono", monospace;
+    font-size:12px;
+    font-weight:500;
+    color:var(--accent);
+    border:1px solid var(--border-hover);
+    border-radius:999px;
+}
+
+.case-rules strong,
+.case-list strong
+{
+    color:#111;
+    font-weight:500;
+}
+
+/* bullet lists */
+
+.case-list
+{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    margin:24px 0;
+}
+
+.case-list li
+{
+    position:relative;
+    padding-left:22px;
+    color:var(--text-light);
+    line-height:1.7;
+}
+
+.case-list li::before
+{
+    content:"";
+    position:absolute;
+    left:2px;
+    top:.75em;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--accent);
+}
+
+.case-section .craft-grid
+{
+    margin-top:32px;
+}
+
+.case-section .case-closing
+{
+    font-size:18px;
+    font-weight:500;
+    letter-spacing:-.025em;
+    line-height:1.5;
+    color:#111;
+    margin-top:32px;
+}
+
+@media (max-width:1100px)
+{
+    .case-lead
+    {
+        grid-template-columns:1fr;
+        gap:28px;
+    }
+}
+
+@media (max-width:700px)
+{
+    .case-lead
+    {
+        padding:22px;
+        margin-bottom:56px;
+    }
+
+    .case-callout
+    {
+        padding-left:18px;
+    }
+}
+
+
+/* lead statement under the first heading */
+
+.case-section .case-statement
+{
+    font-size:22px;
+    font-weight:400;
+    letter-spacing:-.025em;
+    line-height:1.6;
+    color:var(--text);
+    margin-bottom:32px;
+}
+
+.case-section p strong.inline-label
+{
+    color:#111;
+    font-weight:500;
+}
+</style>
 </head>
 <body>
 <main>
@@ -23,7 +1302,7 @@
 </a>
 
 <p class="eyebrow">
-Fintech · AI · Financial Advisory
+Fintech · AI · Financial advisory
 </p>
 
 <h1 class="case-title">
@@ -31,7 +1310,7 @@ Advisory AI
 </h1>
 
 <p class="case-subtitle">
-Application Redesign
+From recording meetings to preparing for them
 </p>
 
 <div class="case-nav-block">
@@ -39,7 +1318,7 @@ Application Redesign
 Role
 </p>
 <p class="case-role">
-Design owner, working directly with the founder, engineering, and development team
+Sole UX designer, leading design end to end. I partnered with a lead visual designer who led the UI, and worked closely with the founder and development lead.
 </p>
 </div>
 
@@ -48,12 +1327,14 @@ Design owner, working directly with the founder, engineering, and development te
 On This Page
 </p>
 <ul class="case-toc">
-<li><a href="#situation">Situation</a></li>
-<li><a href="#tension">Tension</a></li>
-<li><a href="#decisions">Decisions</a></li>
-<li><a href="#craft">Craft</a></li>
+<li><a href="#context">Context</a></li>
+<li><a href="#tension">Users and tension</a></li>
+<li><a href="#reframing">Reframing the brief</a></li>
+<li><a href="#principle">The principle</a></li>
+<li><a href="#workflow">Across the workflow</a></li>
+<li><a href="#ai-process">AI in my process</a></li>
 <li><a href="#outcome">Outcome</a></li>
-<li><a href="#reflection">Reflection</a></li>
+<li><a href="#reflection">Differently</a></li>
 </ul>
 </div>
 
@@ -67,44 +1348,148 @@ On This Page
 <img src="assets/images/case-studies/advisory-ai-cover.png" alt="Advisory AI dashboard">
 </div>
 
-<section id="situation" class="case-section">
-<h2>The Situation</h2>
+<section id="context" class="case-section">
+<h2>Context and Goal</h2>
+<p class="case-statement">
+I repositioned an AI note-taker into a tool that prepares advisers for what's next, and designed section-level human approval so that predictive AI stays safe in a regulated domain.
+</p>
 <p>
-Advisory AI began as a documentation problem. Financial advisers and paraplanners were losing hours to manual meeting notes, letters, and fact finds, work that could not be shortened given the record keeping rules that govern financial advice. I joined as the sole designer on an early stage team, working directly with the founder, engineer, and developer rather than through a product or design layer. The product covered client records, meetings, team permissions, and reporting from end to end.
+Advisory AI helps financial advisers and paraplanners cut the time they spend on meeting notes, letters and fact finds.
+</p>
+<p>
+That paperwork can't simply be shortened: record-keeping rules for financial advice require it. So the value had to come from making the work faster and better prepared, not lighter.
+</p>
+<p>
+<strong class="inline-label">What success looks like:</strong> advisers walk into every client meeting already briefed, and leave with a compliant first draft and clear next steps, without the tool ever making an advice decision for them.
 </p>
 </section>
 
-<section id="tension" class="case-section">
-<h2>The Tension</h2>
-<p>
-The brief asked for a tool that documented what had already happened in a client meeting. I made the case to reposition it instead: rather than only record the past, the tool should help advisers prepare for what comes next, surfacing action items, context, and prompts ahead of the following call. This was not a single feature. It ran through the entire meeting process, with preparation generated before each call and follow up tasks generated afterward.
-</p>
-<p>
-This raised the stakes of getting it wrong. A weak summary is an easy fix. A weak suggestion about what to do next sits closer to advice, and advice in this field is regulated. The real design problem became how to give advisers a sense of what is coming without the tool making that decision for them.
-</p>
-</section>
+<section id="tension" class="case-section wide">
+<h2>Users and the Tension</h2>
 
-<section id="decisions" class="case-section">
-<h2>The Decisions</h2>
-
-<div class="decision-block">
-<h3>From recording the past to preparing for what is next</h3>
-<p>
-Rather than build to the brief as written, I proposed reframing the product around what advisers needed before a meeting: synced calendar context, prep notes, and open items from earlier interactions, instead of only documenting what had already occurred. I took this directly to the founder and engineering team, and it shaped the direction of the product from that point on.
-</p>
+<div class="case-table-wrap">
+<table class="case-table">
+<thead>
+<tr><th>User</th><th>What they want</th><th>What breaks them</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Financial adviser</td>
+<td>Less admin, more time with clients, context before each meeting</td>
+<td>AI output that reads like settled advice they are accountable for</td>
+</tr>
+<tr>
+<td>Paraplanner</td>
+<td>Faster first drafts of letters, reports and fact finds</td>
+<td>Having to accept or rewrite a whole generated document</td>
+</tr>
+</tbody>
+</table>
 </div>
 
-<div class="decision-block">
-<h3>Every suggestion requires the adviser's approval</h3>
 <p>
-Once the product began generating predictive content, such as action items and suggested next steps, a new risk emerged: an AI generated suggestion could read as settled advice rather than a draft. I designed the review process so that nothing the AI produced was treated as final by default. Reports were broken into individual sections, each requiring its own explicit approval before moving forward, with editing options such as shortening a section or simplifying its language. Advisers were never required to accept or rewrite an entire document at once. They could approve what was correct and adjust only what was not. The same principle carried into meeting preparation, where suggestions appeared as dismissible prompts rather than mandatory steps. This is what allowed a predictive tool to meet a level of trust that a purely informative one never had to earn.
+<strong style="color:#111;font-weight:500;">The tension:</strong> advice is regulated. A weak meeting summary is an inconvenience; a weak suggestion about next steps is a compliance risk. The more the product looks ahead, the more it can be mistaken for the adviser's judgement.
 </p>
-</div>
 
+<div class="case-callout question">
+<p class="eyebrow">The design question</p>
+<p>How do we give advisers a sense of what's coming without the tool making the decision for them?</p>
+</div>
 </section>
 
-<section id="craft" class="case-section">
-<h2>Craft</h2>
+<section id="reframing" class="case-section wide">
+<h2>Reframing the Brief</h2>
+<p>
+The original brief was a tool that documents what already happened in a client meeting. I pushed to reposition it around what advisers need next.
+</p>
+
+<div class="case-table-wrap">
+<table class="case-table">
+<thead>
+<tr><th>Direction</th><th>What it solves</th><th>Why not</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Record the past<span class="tag" style="color:var(--text-light)">Original brief</span></td>
+<td>Faster notes and summaries</td>
+<td>Useful, but stops at the meeting; advisers still prep each call from scratch</td>
+</tr>
+<tr>
+<td>Auto-generate next-step advice</td>
+<td>Maximum time saved</td>
+<td>Predictive output reads as settled advice; too much regulatory risk</td>
+</tr>
+<tr class="is-chosen">
+<td>Prepare for what's next, adviser decides<span class="tag">Chosen</span></td>
+<td>Pre-meeting context, drafts and follow-ups, with the adviser in control</td>
+<td>Slower than full automation, by design</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>
+The chosen direction pulls together synced calendar context, prep notes and open items from earlier interactions before each meeting. I presented it directly to the founder and engineering team, and it shaped the product direction.
+</p>
+</section>
+
+<section id="principle" class="case-section wide">
+<h2>The Principle: AI Drafts, the Adviser Decides</h2>
+<p>
+Every AI suggestion needs adviser approval. Three rules made that workable at speed:
+</p>
+
+<ol class="case-rules">
+<li><strong>Approve in sections, not documents.</strong> Reports split into sections, each approved on its own. Advisers never accept or rewrite a whole document.</li>
+<li><strong>Edit with targeted prompts.</strong> Each section offers focused actions, like shortening it or simplifying its language, instead of a blank rewrite.</li>
+<li><strong>Suggest, never require.</strong> Prep and follow-up suggestions are dismissible prompts, not mandatory steps.</li>
+</ol>
+
+<p class="case-closing">
+In a regulated domain, the review step is what makes automation trustworthy, not overhead.
+</p>
+</section>
+
+<section id="workflow" class="case-section wide">
+<h2>Applying It Across the Adviser's Workflow</h2>
+<p>
+The same checkpoint logic runs from meeting prep to follow-up.
+</p>
+
+<div class="case-table-wrap">
+<table class="case-table">
+<thead>
+<tr><th>Stage</th><th>What the AI does</th><th>Where the adviser stays in control</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Before the call</td>
+<td>Dashboard surfaces generated prep prompts, e.g. revising a client feedback summary</td>
+<td>Each prompt can be dismissed</td>
+</tr>
+<tr>
+<td>Client history</td>
+<td>Meeting profile shows last meeting date, notes and past documents</td>
+<td>Context only; nothing is generated as advice</td>
+</tr>
+<tr>
+<td>Report generation</td>
+<td>Filterable template library; upload source documents; first draft in minutes</td>
+<td>Adviser picks the template and sources</td>
+</tr>
+<tr>
+<td>Section review</td>
+<td>Draft arrives in sections with targeted editing prompts</td>
+<td>Each section approved individually</td>
+</tr>
+<tr>
+<td>After the call</td>
+<td>Suggests next steps, like summarizing decisions or sharing the report</td>
+<td>Suggestions, not automatic actions</td>
+</tr>
+</tbody>
+</table>
+</div>
 
 <div class="craft-grid">
 
@@ -137,28 +1522,47 @@ Once the product began generating predictive content, such as action items and s
 </article>
 
 </div>
-
-<p class="craft-followup">
-After a call, the same predictive layer generates next steps, such as summarizing decisions or sharing the report, closing the loop it opened before the meeting.
-</p>
-
 </section>
 
-<section id="outcome" class="case-section">
-<h2>Outcome</h2>
+<section id="ai-process" class="case-section wide">
+<h2>How I Used AI in My Process</h2>
 <p>
-Advisory AI was handed off to the client after the design phase, so I do not have post launch usage data or adoption figures to reference. What I can speak to with confidence is the reasoning behind the decisions themselves: the shift from an informative tool to a predictive one, and the trust mechanism that made a predictive AI tool workable in a regulated space. These were validated in review with the founder and engineering team before handoff, not against real users in production.
+AI sped up the work around the design; the judgement calls on risk and trust stayed with me, the founder and engineering.
 </p>
+
+<ul class="case-list">
+<li><strong>Domain ramp-up:</strong> I used Claude to get up to speed on adviser workflows and record-keeping expectations, then checked my understanding with the founder.</li>
+<li><strong>Realistic content:</strong> I generated sample meeting notes, fact finds and report sections so screens showed true-to-life drafts, not lorem ipsum.</li>
+<li><strong>Failure testing:</strong> I prompted for weak or overconfident outputs to see where generated text could read as advice, and designed the section-review and editing prompts around those cases.</li>
+<li><strong>Prompt copy:</strong> I drafted variants of prep and next-step prompts, then edited them so every one reads as a suggestion, not an instruction.</li>
+</ul>
 </section>
 
-<section id="reflection" class="case-section">
-<h2>Reflection</h2>
+<section id="outcome" class="case-section wide">
+<h2>Outcome and What I'd Measure</h2>
 <p>
-The central lesson from this project was not about AI capability. It was about identifying where AI generated content needs a human checkpoint, and where it does not. The natural instinct with an AI product is to automate as much as possible and treat human review as friction to minimize. This project pushed me in the opposite direction. In a regulated domain, the review step is not overhead. It is what makes the automation trustworthy enough to use. Reviewing each section individually was slower than a single approval step would have been, and that was the right trade to make.
+I handed the design to the client after the design phase. The decisions were validated in review with the founder and engineering team; there is no post-launch usage data yet.
 </p>
 <p>
-If I were approaching this today, I would want to test that trust mechanism with real advisers earlier in the process, not only defend it in design review, but observe someone actually deciding whether to trust or correct a suggestion in the moment.
+What I'd measure after launch:
 </p>
+
+<ul class="case-list">
+<li><strong>Admin time per client meeting:</strong> does prep plus drafting actually save adviser hours?</li>
+<li><strong>Section approval rate without edits:</strong> how often is the first draft good enough?</li>
+<li><strong>Prep prompt use vs dismissal:</strong> do advisers find the predictive layer useful?</li>
+<li><strong>Compliance review flags on generated documents:</strong> does section-level approval keep output safe?</li>
+</ul>
+</section>
+
+<section id="reflection" class="case-section wide">
+<h2>What I'd Do Differently</h2>
+
+<ul class="case-list">
+<li><strong>Test trust with real advisers, early.</strong> Review with the founder and engineers isn't the same as watching advisers decide when to trust or correct a suggestion. I'd put the approval flow in front of them before handoff.</li>
+<li><strong>Map checkpoints, not just add them.</strong> The key lesson was knowing where AI content needs a human checkpoint and where it doesn't. I'd make that map explicit from day one.</li>
+<li><strong>Own the speed trade-off openly.</strong> Section-level review is slower than a single approval. I judged that worthwhile, and I'd measure it rather than assume it.</li>
+</ul>
 </section>
 
 <a href="index.html" class="primary-button case-back-cta">
