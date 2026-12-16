@@ -3,31 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Red Taxi — Shivi Ravisankar</title>
+<title>Red Taxi, a case study by Shivi Ravisankar</title>
+<meta name="description" content="How Shivi Ravisankar redesigned the Red Taxi app to move phone bookings into the app without losing phone riders.">
+<meta property="og:title" content="Red Taxi, a case study by Shivi Ravisankar">
+<meta property="og:description" content="How Shivi Ravisankar redesigned the Red Taxi app to move phone bookings into the app without losing phone riders.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#FCFCFC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-
 <style>
-/*------------- root -------------*/
+/*------------- tokens -------------*/
 
 :root
 {
     --bg:#FCFCFC;
-    --text:#000;
-    --text-light:#666;
-    --border:#ECECEC;
-    --border-hover:#D8D8D8;
+    --text:#0A0A0A;
+    --text-light:#5F5F5F;
+    --text-faint:#8A8A8A;
+    --rule:#E7E7E7;
+    --rule-strong:#CFCFCF;
     --accent:#E60000;
-    --card-bg:#fff;
     --image-bg:#14141A;
+    --surface:#F3F3F2;
+
+    --radius:12px;
+    --wrap:min(90vw, 1680px);
 
     --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
-    --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1);
+
+    --mono:"Geist Mono", ui-monospace, monospace;
+    --sans:"Switzer", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 /*------------- reset -------------*/
 
-*
+*,
+*::before,
+*::after
 {
     margin:0;
     padding:0;
@@ -37,140 +52,415 @@
 html
 {
     scroll-behavior:smooth;
+    -webkit-text-size-adjust:100%;
 }
 
 body
 {
-    font-family:"Switzer", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:var(--sans);
     background:var(--bg);
     color:var(--text);
     font-size:16px;
     line-height:1.6;
-    font-weight:400;
     letter-spacing:-0.01em;
-    padding:72px 0 64px;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
 }
 
 img
 {
     display:block;
     width:100%;
+    max-width:100%;
 }
 
 a
 {
-    text-decoration:none;
     color:inherit;
+    text-decoration:none;
 }
 
-a:focus-visible,
-.primary-button:focus-visible
+ul,
+ol
+{
+    list-style:none;
+}
+
+button
+{
+    font:inherit;
+}
+
+::selection
+{
+    background:var(--text);
+    color:var(--bg);
+}
+
+:focus-visible
 {
     outline:2px solid var(--accent);
     outline-offset:3px;
     border-radius:4px;
 }
 
-ul
+.wrap
 {
-    list-style:none;
-}
-
-main
-{
-    width:90%;
-    max-width:1680px;
+    width:var(--wrap);
     margin:0 auto;
 }
 
-/*------------- typography -------------*/
-
-h1
+.sr-only
 {
-    font-size:clamp(42px,5vw,68px);
-    font-weight:500;
-    line-height:0.98;
-    letter-spacing:-0.055em;
-    max-width:14ch;
-    margin-bottom:40px;
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+    white-space:nowrap;
 }
 
-h2
+.skip-link
 {
-    font-size:24px;
-    font-weight:500;
-    letter-spacing:-.04em;
+    position:absolute;
+    left:16px;
+    top:-60px;
+    z-index:10;
+    padding:10px 14px;
+    background:var(--text);
+    color:var(--bg);
+    font-family:var(--mono);
+    font-size:13px;
+    border-radius:8px;
 }
 
+.skip-link:focus
+{
+    top:16px;
+}
+
+/*------------- type -------------*/
+
+h1,
+h2,
 h3
 {
-    font-size:18px;
     font-weight:500;
-    letter-spacing:-.02em;
+    color:var(--text);
 }
 
 p
 {
-    font-size:16px;
     color:var(--text-light);
 }
 
-.eyebrow
+/* chrome layer: mono, small. key labels in red */
+.label
 {
-    font-family:"Geist Mono", monospace;
+    font-family:var(--mono);
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    text-wrap:balance;
+}
+
+.label.accent,
+.hero-side .label,
+.case-nav .label,
+.next-case .label,
+.case-question .label
+{
+    color:var(--accent);
+}
+
+/*------------- links: underline draws on hover -------------*/
+
+.link
+{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    font-family:var(--mono);
     font-size:13px;
     font-weight:500;
-    letter-spacing:.1em;
+    letter-spacing:.02em;
     text-transform:uppercase;
-    color:var(--accent);
-    margin-bottom:14px;
+    color:var(--text);
+    background:linear-gradient(currentColor, currentColor) no-repeat 0 calc(50% + 0.85em) / 0 1px;
+    transition:background-size 280ms var(--ease-out), color 200ms var(--ease-out);
+}
+
+@media (hover:hover) and (pointer:fine)
+{
+    .link:hover
+    {
+        background-size:100% 1px;
+        color:var(--accent);
+    }
+
+    .site-name:hover
+    {
+        color:var(--accent);
+    }
+}
+
+.link .ext
+{
+    margin-left:4px;
+    font-size:11px;
+    color:var(--text-faint);
 }
 
 /*------------- button -------------*/
 
-.primary-button
+.button
 {
     display:inline-flex;
     align-items:center;
-    justify-content:center;
-    padding:12px 18px;
-    border:1px solid var(--border);
+    gap:10px;
+    min-height:48px;
+    padding:0 22px;
     border-radius:999px;
-    background:#fff;
-    transition:border-color 200ms var(--ease-out), transform 120ms var(--ease-out);
+    background:var(--text);
+    color:var(--bg);
+    font-family:var(--mono);
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:.02em;
+    text-transform:uppercase;
+    transition:background-color 200ms var(--ease-out), transform 140ms var(--ease-out);
 }
 
-.primary-button:hover
+.button .arrow
 {
-    border-color:var(--border-hover);
+    transition:transform 240ms var(--ease-out);
 }
 
-.primary-button:active
+@media (hover:hover) and (pointer:fine)
+{
+    .button:hover
+    {
+        background:#2A2A2A;
+    }
+
+    .button:hover .arrow
+    {
+        transform:translateX(3px);
+    }
+}
+
+.button:active
 {
     transform:scale(0.97);
 }
 
-/*==============================================
-  CASE STUDY
-==============================================*/
+/*------------- header -------------*/
+
+.site-header
+{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:24px;
+    padding:20px 0;
+    border-bottom:1px solid var(--rule);
+}
+
+.site-name
+{
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    font-size:15px;
+    font-weight:500;
+    letter-spacing:-0.02em;
+    color:var(--text);
+}
+
+.site-nav
+{
+    display:flex;
+    gap:28px;
+}
+
+/*------------- footer -------------*/
+
+.site-footer
+{
+    border-top:1px solid var(--rule);
+    padding:28px 0 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:24px;
+}
+
+.site-footer .footer-links
+{
+    display:flex;
+    gap:28px;
+}
+
+.site-footer small
+{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--text-faint);
+}
+
+/*------------- hero entrance: once, on load -------------*/
+
+@keyframes enter
+{
+    from { opacity:0; transform:translateY(12px); }
+    to   { opacity:1; transform:none; }
+}
+
+[data-enter]
+{
+    animation:enter 700ms var(--ease-out) both;
+}
+
+/*------------- small screens -------------*/
+
+@media (max-width:700px)
+{
+    .site-nav,
+    .site-footer .footer-links
+    {
+        gap:18px;
+    }
+
+    .site-nav .hide-sm
+    {
+        display:none;
+    }
+
+    .site-footer
+    {
+        flex-direction:column-reverse;
+        align-items:flex-start;
+        gap:8px;
+    }
+}
+
+/*------------- reduced motion: everything rests, nothing hidden -------------*/
+
+@media (prefers-reduced-motion: reduce)
+{
+    *,
+    *::before,
+    *::after
+    {
+        animation:none !important;
+        transition:none !important;
+        scroll-behavior:auto !important;
+    }
+}
+
+/*------------- case study layout -------------*/
 
 .case-layout
 {
     display:grid;
-    grid-template-columns:280px 1fr;
-    gap:100px;
+    grid-template-columns:clamp(240px,18vw,300px) minmax(0,1fr);
+    gap:clamp(48px,6vw,112px);
     align-items:start;
-    margin-top:24px;
-    margin-bottom:120px;
-    animation:fadeUp 600ms var(--ease-out) both;
+    padding:clamp(48px,8vh,88px) 0 clamp(72px,10vh,120px);
 }
 
 .case-nav
 {
     position:sticky;
-    top:72px;
+    top:40px;
+}
+
+.case-nav .label
+{
+    margin-bottom:12px;
+}
+
+.case-title
+{
+    font-size:clamp(34px,3.4vw,48px);
+    line-height:1;
+    letter-spacing:-0.05em;
+    margin-bottom:14px;
+}
+
+.case-subtitle
+{
+    font-size:17px;
+    line-height:1.45;
+    letter-spacing:-0.015em;
+    color:var(--text);
+    margin-bottom:40px;
+}
+
+.case-meta
+{
+    padding-top:20px;
+    margin-bottom:32px;
+    border-top:1px solid var(--rule);
+}
+
+.case-meta p
+{
+    font-size:14px;
+    line-height:1.6;
+    max-width:32ch;
+}
+
+.case-toc
+{
     display:flex;
     flex-direction:column;
+}
+
+.case-toc a
+{
+    position:relative;
+    display:block;
+    padding:10px 0 10px 16px;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--text-faint);
+    transition:color 200ms var(--ease-out);
+}
+
+/* marker for the section in view: colour only, nothing moves */
+.case-toc a::before
+{
+    content:"";
+    position:absolute;
+    left:0;
+    top:50%;
+    width:6px;
+    height:1px;
+    background:currentColor;
+    opacity:.5;
+}
+
+.case-toc a[aria-current="true"]
+{
+    color:var(--text);
+}
+
+.case-toc a[aria-current="true"]::before
+{
+    background:var(--accent);
+    opacity:1;
+}
+
+@media (hover:hover) and (pointer:fine)
+{
+    .case-toc a:hover
+    {
+        color:var(--text);
+    }
 }
 
 .case-content
@@ -178,99 +468,19 @@ p
     min-width:0;
 }
 
-/*------------- nav column -------------*/
-
-.back-link
-{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    width:fit-content;
-    font-family:"Geist Mono", monospace;
-    font-size:13px;
-    font-weight:500;
-    letter-spacing:.02em;
-    color:var(--text-light);
-    margin-bottom:40px;
-    transition:color 200ms var(--ease-out);
-}
-
-.back-link:hover
-{
-    color:var(--accent);
-}
-
-.case-title
-{
-    font-size:clamp(32px,4vw,44px);
-    font-weight:500;
-    line-height:1;
-    letter-spacing:-0.045em;
-    max-width:none;
-    margin-bottom:12px;
-}
-
-.case-subtitle
-{
-    margin-bottom:40px;
-    line-height:1.5;
-}
-
-.case-nav-block
-{
-    margin-bottom:40px;
-}
-
-.case-nav-block:last-child
-{
-    margin-bottom:0;
-}
-
-.case-role
-{
-    max-width:32ch;
-    line-height:1.6;
-}
-
-.case-toc
-{
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-}
-
-.case-toc a
-{
-    font-family:"Geist Mono", monospace;
-    font-size:14px;
-    font-weight:400;
-    color:var(--text);
-    transition:color 200ms var(--ease-out);
-}
-
-@media (hover:hover) and (pointer:fine)
-{
-    .case-toc a:hover
-    {
-        color:var(--accent);
-    }
-}
-
 /*------------- cover -------------*/
 
 .case-cover
 {
-    width:100%;
     aspect-ratio:16 / 9;
-    background:var(--image-bg);
-    border-radius:20px;
+    border-radius:var(--radius);
     overflow:hidden;
-    margin-bottom:80px;
+    background:var(--image-bg);
+    margin-bottom:clamp(56px,8vh,96px);
 }
 
 .case-cover img
 {
-    width:100%;
     height:100%;
     object-fit:cover;
     object-position:top;
@@ -280,35 +490,34 @@ p
 
 .case-section
 {
-    margin-bottom:72px;
-    scroll-margin-top:96px;
-    max-width:68ch;
+    scroll-margin-top:32px;
+    padding-top:32px;
+    margin-bottom:clamp(72px,10vh,112px);
+    border-top:1px solid var(--rule);
 }
 
-.case-section.wide
+.case-section > h2
 {
-    max-width:none;
+    font-size:clamp(26px,2.2vw,32px);
+    line-height:1.15;
+    letter-spacing:-0.04em;
+    max-width:24ch;
+    margin-bottom:28px;
 }
 
-.case-section.wide > p,
-.case-section.wide > ul
+.case-section > p,
+.case-section > ul,
+.case-section > ol,
+.case-section > h3
 {
-    max-width:68ch;
-}
-
-.case-section h2
-{
-    font-size:24px;
-    font-weight:500;
-    letter-spacing:-.04em;
-    color:var(--text);
-    margin-bottom:24px;
+    max-width:66ch;
 }
 
 .case-section p
 {
+    font-size:17px;
+    line-height:1.7;
     margin-bottom:18px;
-    line-height:1.75;
 }
 
 .case-section p:last-child
@@ -316,27 +525,51 @@ p
     margin-bottom:0;
 }
 
-.case-section p strong
+.case-section strong
 {
-    color:#111;
     font-weight:500;
-}
-
-.case-section p.lead
-{
-    font-size:18px;
     color:var(--text);
 }
 
-.case-subhead
+.case-section .lead
 {
-    font-family:"Geist Mono", monospace;
-    font-size:13px;
+    font-size:clamp(21px,1.8vw,26px);
+    line-height:1.45;
+    letter-spacing:-0.025em;
+    color:var(--text);
+    margin-bottom:32px;
+}
+
+.case-section h3
+{
+    font-family:var(--mono);
+    font-size:12px;
     font-weight:500;
-    letter-spacing:.1em;
+    letter-spacing:.08em;
     text-transform:uppercase;
-    color:var(--text);
+    color:var(--text-faint);
     margin:40px 0 16px;
+}
+
+/*------------- question -------------*/
+
+.case-question
+{
+    margin:48px 0 0;
+    max-width:30ch;
+}
+
+.case-question .label
+{
+    margin-bottom:12px;
+}
+
+.case-question p
+{
+    font-size:clamp(24px,2.2vw,32px);
+    line-height:1.25;
+    letter-spacing:-0.035em;
+    color:var(--text);
 }
 
 /*------------- lists -------------*/
@@ -346,14 +579,15 @@ p
     display:flex;
     flex-direction:column;
     gap:14px;
-    margin-bottom:18px;
+    margin:24px 0;
 }
 
 .case-list li
 {
     position:relative;
-    padding-left:20px;
-    line-height:1.7;
+    padding-left:22px;
+    font-size:17px;
+    line-height:1.65;
     color:var(--text-light);
 }
 
@@ -361,183 +595,235 @@ p
 {
     content:"";
     position:absolute;
-    left:0;
-    top:.72em;
-    width:6px;
-    height:6px;
+    left:2px;
+    top:.8em;
+    width:5px;
+    height:5px;
     border-radius:50%;
-    background:var(--accent);
+    background:var(--rule-strong);
 }
 
-.case-list li strong
+.case-source
 {
-    color:#111;
-    font-weight:500;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--text-faint);
 }
 
-/*------------- tables -------------*/
+/*------------- numbered rules -------------*/
+
+.case-rules
+{
+    counter-reset:rule;
+    margin:32px 0;
+    border-bottom:1px solid var(--rule);
+}
+
+.case-rules li
+{
+    counter-increment:rule;
+    display:grid;
+    grid-template-columns:48px minmax(0,1fr);
+    gap:8px;
+    padding:20px 0;
+    border-top:1px solid var(--rule);
+    font-size:17px;
+    line-height:1.65;
+    color:var(--text-light);
+}
+
+.case-rules li::before
+{
+    content:counter(rule, decimal-leading-zero);
+    font-family:var(--mono);
+    font-size:12px;
+    line-height:2.4;
+    color:var(--text-faint);
+}
+
+.case-rules strong
+{
+    display:block;
+    font-size:18px;
+    letter-spacing:-0.02em;
+    margin-bottom:4px;
+}
+
+.case-closing
+{
+    font-size:clamp(20px,1.6vw,22px) !important;
+    line-height:1.45 !important;
+    letter-spacing:-0.025em;
+    color:var(--text) !important;
+    margin-top:32px;
+}
+
+/*------------- tables: rules only, no box -------------*/
 
 .case-table-wrap
 {
     width:100%;
     overflow-x:auto;
-    background:var(--card-bg);
-    border:1px solid var(--border);
-    border-radius:20px;
-    margin-bottom:24px;
+    margin:32px 0;
+    -webkit-overflow-scrolling:touch;
 }
 
 .case-table
 {
     width:100%;
-    min-width:560px;
+    min-width:600px;
     border-collapse:collapse;
-    font-size:15px;
-    line-height:1.55;
+    text-align:left;
 }
 
 .case-table th
 {
-    text-align:left;
-    font-family:"Geist Mono", monospace;
+    font-family:var(--mono);
     font-size:12px;
     font-weight:500;
-    letter-spacing:.1em;
+    letter-spacing:.08em;
     text-transform:uppercase;
-    color:var(--text-light);
-    padding:16px 20px;
-    border-bottom:1px solid var(--border);
+    color:var(--text-faint);
+    padding:0 20px 12px 0;
+    border-bottom:1px solid var(--rule-strong);
     white-space:nowrap;
+    vertical-align:bottom;
 }
 
 .case-table td
 {
-    vertical-align:top;
-    padding:18px 20px;
+    font-size:15px;
+    line-height:1.55;
     color:var(--text-light);
-    border-bottom:1px solid var(--border);
-}
-
-.case-table tr:last-child td
-{
-    border-bottom:none;
+    padding:16px 20px 16px 0;
+    vertical-align:top;
+    border-bottom:1px solid var(--rule);
 }
 
 .case-table td:first-child
 {
-    color:#111;
+    width:24%;
     font-weight:500;
-    width:22%;
+    color:var(--text);
 }
 
-.case-table td.chosen
+.case-table tr.is-chosen td
 {
-    color:#111;
+    color:var(--text);
 }
 
-/*------------- craft -------------*/
+.case-table .tag
+{
+    display:block;
+    margin-top:6px;
+    font-family:var(--mono);
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+}
 
-.craft-grid
+.case-table tr.is-chosen .tag
+{
+    color:var(--accent);
+}
+
+/*------------- screens -------------*/
+
+.screens
 {
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:32px;
-    margin-bottom:24px;
+    gap:40px 24px;
+    margin:48px 0 0;
 }
 
-.craft-item
+.screens figure
 {
     min-width:0;
-    background:var(--card-bg);
-    border:1px solid var(--border);
-    border-radius:20px;
-    overflow:hidden;
-    transition:border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out), transform 220ms var(--ease-out);
 }
 
-@media (hover:hover) and (pointer:fine)
-{
-    .craft-item:hover
-    {
-        border-color:var(--border-hover);
-        box-shadow:0 12px 32px -12px rgba(0,0,0,.12);
-        transform:translateY(-2px);
-    }
-}
-
-.craft-image
+.screens .frame
 {
     aspect-ratio:4 / 3;
-    width:100%;
+    border-radius:var(--radius);
+    overflow:hidden;
     background:var(--image-bg);
+    margin-bottom:12px;
 }
 
-.craft-image img
+.screens img
 {
-    width:100%;
     height:100%;
     object-fit:cover;
     object-position:top;
 }
 
-.case-section .craft-item p
+/* screen name only; the explanation lives in the text */
+.screens figcaption
 {
-    padding:20px;
-    margin-bottom:0;
-    font-size:14px;
-    line-height:1.6;
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.02em;
+    color:var(--text-faint);
+}
+
+/*------------- next case -------------*/
+
+.next-case
+{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    padding:32px 0 8px;
+    border-top:1px solid var(--rule-strong);
+}
+
+.next-case .label
+{
+    margin-bottom:10px;
+}
+
+.next-case .next-title
+{
+    display:block;
+    font-size:clamp(30px,3.2vw,48px);
+    font-weight:500;
+    line-height:1;
+    letter-spacing:-0.05em;
+    color:var(--text);
+}
+
+.next-case .next-sub
+{
+    display:block;
+    margin-top:10px;
+    font-size:16px;
     color:var(--text-light);
 }
 
-.case-section .craft-item p strong
+.next-case .arrow
 {
-    color:#111;
-    font-weight:500;
+    font-size:28px;
+    line-height:1;
+    color:var(--text);
+    transition:transform 280ms var(--ease-out), color 200ms var(--ease-out);
 }
 
-/*------------- back to work cta -------------*/
-
-.case-back-cta
+@media (hover:hover) and (pointer:fine)
 {
-    margin-top:8px;
-}
-
-/*------------- animation -------------*/
-
-@keyframes fadeUp
-{
-    from
+    .next-case:hover .arrow
     {
-        opacity:0;
-        transform:translateY(20px);
-    }
-
-    to
-    {
-        opacity:1;
-        transform:none;
+        transform:translateX(6px);
+        color:var(--accent);
     }
 }
 
-@keyframes fadeOpacity
+.next-case:active
 {
-    from { opacity:0; }
-    to { opacity:1; }
-}
-
-@media (prefers-reduced-motion: reduce)
-{
-    *
-    {
-        animation-duration:0.01ms !important;
-        animation-delay:0ms !important;
-        transition-duration:0.01ms !important;
-    }
-
-    .case-layout
-    {
-        animation:fadeOpacity 200ms ease both;
-    }
+    opacity:.8;
 }
 
 /*------------- tablet -------------*/
@@ -547,7 +833,7 @@ p
     .case-layout
     {
         grid-template-columns:1fr;
-        gap:56px;
+        gap:48px;
     }
 
     .case-nav
@@ -555,134 +841,105 @@ p
         position:static;
     }
 
-    .case-nav-block
+    .case-toc
     {
-        margin-bottom:32px;
+        flex-direction:row;
+        flex-wrap:wrap;
+        gap:0 20px;
+    }
+
+    .case-toc a
+    {
+        padding:10px 0;
+    }
+
+    .case-toc a::before
+    {
+        display:none;
     }
 }
 
-/*------------- mobile -------------*/
+/*------------- phone -------------*/
 
 @media (max-width:700px)
 {
-    body
-    {
-        padding:28px 0;
-    }
-
-    .case-layout
-    {
-        margin-bottom:80px;
-    }
-
-    .case-cover
-    {
-        margin-bottom:40px;
-    }
-
-    .case-section
-    {
-        margin-bottom:56px;
-    }
-
-    .craft-grid
+    .screens
     {
         grid-template-columns:1fr;
     }
+
+    .case-rules li
+    {
+        grid-template-columns:36px minmax(0,1fr);
+    }
+
+    .case-section p,
+    .case-list li,
+    .case-rules li
+    {
+        font-size:16px;
+    }
 }
+
 </style>
 </head>
 <body>
-<main>
 
-<section class="case-layout">
+<a class="skip-link" href="#content">Skip to case study</a>
 
-<!-------------- left: sticky nav -------------->
+<header class="wrap site-header">
+<a href="index.html" class="site-name">Shivi Ravisankar</a>
+<nav class="site-nav" aria-label="Main">
+<a class="link" href="index.html#work">Work</a>
+<a class="link hide-sm" href="https://drive.google.com/file/d/1ebWpc-8r9xEQG02uYzrNscG5RLEkPtOK/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+<a class="link" href="mailto:shiviravis@gmail.com">Email</a>
+</nav>
+</header>
 
-<div class="case-nav">
+<main class="wrap case-layout" data-enter>
+<aside class="case-nav" aria-label="About this case study">
+<p class="label">Mobility · Ride hailing · Tamil Nadu</p>
+<h1 class="case-title">Red Taxi</h1>
+<p class="case-subtitle">Moving phone bookings to the app without losing phone riders</p>
 
-<a href="index.html" class="back-link">
-← Back
-</a>
-
-<p class="eyebrow">
-Mobility · Ride-hailing · Tamil Nadu
-</p>
-
-<h1 class="case-title">
-Red Taxi
-</h1>
-
-<p class="case-subtitle">
-Moving phone bookings to the app without losing phone riders
-</p>
-
-<div class="case-nav-block">
-<p class="eyebrow">
-Role
-</p>
-<p class="case-role">
-UX lead for the redesign. I partnered with a UI lead, and reviewed design work across other domains on the team.
-</p>
+<div class="case-meta">
+<p class="label">Role</p>
+<p>UX lead for the redesign. I partnered with a UI lead, and reviewed design work across other domains on the team.</p>
 </div>
 
-<div class="case-nav-block">
-<p class="eyebrow">
-On This Page
-</p>
-<ul class="case-toc">
-<li><a href="#context">Situation</a></li>
-<li><a href="#users">Users</a></li>
-<li><a href="#decisions">Decisions</a></li>
-<li><a href="#testing">Testing</a></li>
-<li><a href="#details">Craft</a></li>
-<li><a href="#ai">AI in my process</a></li>
-<li><a href="#outcome">Outcome</a></li>
-<li><a href="#different">Reflection</a></li>
-</ul>
-</div>
+<nav class="case-toc" aria-label="On this page">
+<a href="#context">Context</a>
+<a href="#users">Users and tension</a>
+<a href="#decisions">Decisions</a>
+<a href="#testing">Testing</a>
+<a href="#details">Craft</a>
+<a href="#ai">AI in my process</a>
+<a href="#outcome">Outcome</a>
+<a href="#reflection">Reflection</a>
+</nav>
+</aside>
 
-</div>
-
-<!-------------- right: case content -------------->
-
-<div class="case-content">
+<div class="case-content" id="content">
 
 <div class="case-cover">
 <img src="assets/images/case-studies/red-taxi-cover.png" alt="Red Taxi app redesign">
 </div>
 
-<!-- context -->
-
 <section id="context" class="case-section">
-<h2>Context and Goal</h2>
-<p class="lead">
-I cut the main screen to three destinations, kept one booking flow for personal and corporate riders, and used the research team's moderated testing to decide the details, getting the core booking flow to near-perfect completion.
-</p>
-<p>
-Red Taxi had the stronger offer: a branded fleet, trained drivers, fixed fares and no haggling. But next to Ola and Uber, its app looked outdated, and that made the company seem less trustworthy than it was.
-</p>
-<p>
-<strong>The business goal:</strong> shift bookings from phone calls to the app, without losing the riders who prefer to call.
-</p>
-<p>
-<strong>What success looks like:</strong> a rider who has always phoned can book a ride in the app on the first try, and the app looks as credible as the service behind it.
-</p>
+<h2>Context and goal</h2>
+<p class="lead">I cut the main screen to three destinations and kept one booking flow for personal and corporate riders. The research team's moderated testing decided the details, and the core booking flow reached near-perfect completion.</p>
+<p>Red Taxi had the stronger offer: a branded fleet, trained drivers, fixed fares and no haggling. But next to Ola and Uber, its app looked outdated, and that made the company seem less trustworthy than it was.</p>
+<p><strong>The business goal:</strong> shift bookings from phone calls to the app, and keep the riders who prefer to call.</p>
+<p><strong>What success looks like:</strong> a rider who has always phoned can book a ride in the app on the first try, and the app looks as credible as the service behind it.</p>
 </section>
 
-<!-- users and tension -->
-
-<section id="users" class="case-section wide">
-<h2>Users and Tension</h2>
+<section id="users" class="case-section">
+<h2>Users and tension</h2>
 
 <div class="case-table-wrap">
 <table class="case-table">
 <thead>
-<tr>
-<th>User</th>
-<th>What they need</th>
-<th>What breaks them</th>
-</tr>
+<tr><th>User</th><th>What they need</th><th>What breaks them</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -699,92 +956,74 @@ Red Taxi had the stronger offer: a branded fleet, trained drivers, fixed fares a
 </table>
 </div>
 
-<p class="case-subhead">The tensions</p>
+<h3>The tensions</h3>
 <ul class="case-list">
-<li><strong>Simple vs findable.</strong> A simpler main screen hides features from the people who need them.</li>
-<li><strong>Reassuring vs defensive.</strong> Visible safety features build trust, but too many read as compensating for a problem.</li>
-<li><strong>Reuse vs precision.</strong> Reusing one flow saves build and maintenance effort, but serves new use cases less precisely.</li>
+<li><strong>Simple against findable.</strong> A simpler main screen hides features from the people who need them.</li>
+<li><strong>Reassuring against defensive.</strong> Visible safety features build trust, but too many read as compensating for a problem.</li>
+<li><strong>Reuse against precision.</strong> Reusing one flow saves build and maintenance effort, but serves new use cases less precisely.</li>
 </ul>
 </section>
 
-<!-- key decisions -->
-
-<section id="decisions" class="case-section wide">
-<h2>Key Decisions</h2>
-<p>
-Three decisions shaped the redesign. Each traded something away on purpose.
-</p>
+<section id="decisions" class="case-section">
+<h2>Key decisions</h2>
+<p>Three decisions shaped the redesign. Each traded something away on purpose.</p>
 
 <div class="case-table-wrap">
 <table class="case-table">
 <thead>
-<tr>
-<th>Decision</th>
-<th>What I chose</th>
-<th>What I gave up</th>
-</tr>
+<tr><th>Decision</th><th>What I chose</th><th>What I gave up</th></tr>
 </thead>
 <tbody>
 <tr>
 <td>Main screen</td>
-<td class="chosen">Three destinations: Ride, Bookings, Profile. Favourites, Notifications, Booking History and Help Center moved to a menu</td>
+<td>Three destinations: Ride, Bookings, Profile. Favourites, Notifications, Booking History and Help Center moved to a menu</td>
 <td>Discoverability of secondary features, in exchange for faster booking</td>
 </tr>
 <tr>
 <td>Corporate rides</td>
-<td class="chosen">A Personal/Corporate switch on local, rental and outstation booking screens, shown only to corporate accounts</td>
+<td>A Personal/Corporate switch on local, rental and outstation booking screens, shown only to corporate accounts</td>
 <td>A dedicated invoicing screen and multi-rider handling, deferred from this version</td>
 </tr>
 <tr>
 <td>In-app messaging</td>
-<td class="chosen">Kept text and voice-note messaging after it failed its first test, and reworked the execution</td>
+<td>Kept text and voice note messaging after it failed its first test, and reworked the execution</td>
 <td>Time for a second round of design and testing</td>
 </tr>
 </tbody>
 </table>
 </div>
 
-<p>
-The corporate switch is the clearest example: one flow everyone already knows, rather than a separate corporate product to build and maintain.
-</p>
+<p>The corporate switch is the clearest example: riders keep the one flow they already know, and the team has no separate corporate product to build and maintain.</p>
 </section>
 
-<!-- testing -->
-
-<section id="testing" class="case-section wide">
-<h2>What Testing Showed</h2>
-<p>
-After the design phase, the research team ran moderated usability tests on a working prototype with 9 participants: 5 existing Red Taxi users and 4 non-users. Their findings were the input for our design changes. Testing happened outside a live booking context.
-</p>
+<section id="testing" class="case-section">
+<h2>What testing showed</h2>
+<p>After the design phase, the research team ran moderated usability tests on a working prototype with 9 participants: 5 existing Red Taxi users and 4 non-users. Their findings were the input for our design changes. Testing happened outside a live booking context.</p>
 
 <div class="case-table-wrap">
 <table class="case-table">
 <thead>
-<tr>
-<th>Area</th>
-<th>Result</th>
-<th>What it told us</th>
-</tr>
+<tr><th>Area</th><th>Result</th><th>What it told us</th></tr>
 </thead>
 <tbody>
 <tr>
 <td>Core booking flow</td>
-<td class="chosen">Near-perfect completion</td>
-<td>The three-destination main screen worked</td>
+<td>Near-perfect completion</td>
+<td>The three destination main screen worked</td>
 </tr>
 <tr>
 <td>In-app messaging</td>
-<td class="chosen">Fewer than half completed on the first test; nearly all after a contrast change and re-test</td>
+<td>Fewer than half completed on the first test; nearly all after a contrast change and re-test</td>
 <td>The idea was right; the execution needed another pass</td>
 </tr>
 <tr>
 <td>Secondary features in the menu</td>
-<td class="chosen">Well below the core flow</td>
+<td>Well below the core flow</td>
 <td>The cost of a simpler main screen was real</td>
 </tr>
 <tr>
 <td>Booking History</td>
-<td class="chosen">Weakest task overall</td>
+<td>Weakest task overall</td>
 <td>Moving it into the menu cost the most here; it needs its own fix</td>
 </tr>
 </tbody>
@@ -792,133 +1031,128 @@ After the design phase, the research team ran moderated usability tests on a wor
 </div>
 </section>
 
-<!-- A/B -->
-
-<section id="details" class="case-section wide">
-<h2>Details Decided by A/B Tests</h2>
-<p>
-Where two options were close, the research team tested both with participants and we went with their preference.
-</p>
+<section id="details" class="case-section">
+<h2>Details decided by A/B tests</h2>
+<p>Where two options were close, the research team tested both with participants and we went with their preference. The visual language leans into a Tamil Nadu identity, so the app feels as local as the service.</p>
 
 <div class="case-table-wrap">
 <table class="case-table">
 <thead>
-<tr>
-<th>Detail</th>
-<th>Option A</th>
-<th>Option B (chosen)</th>
-<th>Why</th>
-</tr>
+<tr><th>Detail</th><th>Option A</th><th>Option B, chosen</th><th>Why</th></tr>
 </thead>
 <tbody>
 <tr>
 <td>Message bubbles</td>
 <td>Solid red</td>
-<td class="chosen">Red and white</td>
-<td>Every participant who saw both preferred it: easier to read, clearer rider vs driver</td>
+<td>Red and white</td>
+<td>Every participant who saw both preferred it: easier to read, clearer rider and driver</td>
 </tr>
 <tr>
 <td>Location recalibration</td>
 <td>Small button in a corner</td>
-<td class="chosen">Larger, thumb-reachable button</td>
+<td>Larger, thumb-reachable button</td>
 <td>Preferred by most participants</td>
 </tr>
 <tr>
 <td>Connecting to driver</td>
 <td>Signal-style icon</td>
-<td class="chosen">Circular loading animation</td>
+<td>Circular loading animation</td>
 <td>Some read the signal icon as a connectivity problem</td>
 </tr>
 </tbody>
 </table>
 </div>
 
-<div class="craft-grid">
-
-<article class="craft-item">
-<div class="craft-image">
-<img src="assets/images/case-studies/red-taxi-messaging.png" alt="Messaging bubble contrast A/B test">
-</div>
-<p><strong>Message bubbles.</strong> Solid red against red and white, tested on the driver messaging screen.</p>
-</article>
-
-<article class="craft-item">
-<div class="craft-image">
-<img src="assets/images/case-studies/red-taxi-recalibration.png" alt="Location recalibration button A/B test">
-</div>
-<p><strong>Location recalibration.</strong> A small corner button against a larger button within thumb reach.</p>
-</article>
-
-<article class="craft-item">
-<div class="craft-image">
-<img src="assets/images/case-studies/red-taxi-connecting.png" alt="Connecting to driver animation A/B test">
-</div>
-<p><strong>Connecting to driver.</strong> A signal-style icon against a circular loading animation.</p>
-</article>
-
-<article class="craft-item">
-<div class="craft-image">
-<img src="assets/images/case-studies/red-taxi-identity.png" alt="Regional visual identity">
-</div>
-<p><strong>Regional identity.</strong> The visual language leans into a Tamil Nadu identity rather than a generic ride-hailing look, so the app feels as local as the service.</p>
-</article>
-
+<div class="screens">
+<figure>
+<div class="frame"><img src="assets/images/case-studies/red-taxi-messaging.png" alt="Solid red and red and white message bubbles side by side" loading="lazy"></div>
+<figcaption>Message bubbles</figcaption>
+</figure>
+<figure>
+<div class="frame"><img src="assets/images/case-studies/red-taxi-recalibration.png" alt="Corner button and thumb-reachable recalibration button" loading="lazy"></div>
+<figcaption>Location recalibration</figcaption>
+</figure>
+<figure>
+<div class="frame"><img src="assets/images/case-studies/red-taxi-connecting.png" alt="Signal icon and circular loading animation for connecting to a driver" loading="lazy"></div>
+<figcaption>Connecting to driver</figcaption>
+</figure>
+<figure>
+<div class="frame"><img src="assets/images/case-studies/red-taxi-identity.png" alt="Red Taxi regional visual identity" loading="lazy"></div>
+<figcaption>Regional identity</figcaption>
+</figure>
 </div>
 </section>
 
-<!-- AI -->
-
 <section id="ai" class="case-section">
-<h2>AI in My Process</h2>
-<p>
-AI sped up research and analysis; the decisions came from what participants actually did.
-</p>
+<h2>AI in my process</h2>
+<p>AI sped up research and analysis; the decisions came from what participants did in testing.</p>
 
 <ul class="case-list">
-<li><strong>Reading the research.</strong> Fed the research team's findings into Claude to group them by task and flag patterns, then checked every theme against the report before acting on it.</li>
-<li><strong>Design changes.</strong> Used Claude to turn each finding into a set of possible fixes, then chose and refined them with the UI lead.</li>
-<li><strong>Competitor review.</strong> Used AI to map how Ola and Uber structure their main screens and booking flows, as a baseline for the three-destination decision.</li>
-<li><strong>Microcopy.</strong> Generated variants for corporate-switch labels and messaging prompts, then edited them for clarity with less tech-savvy riders in mind.</li>
+<li><strong>Reading the research.</strong> I fed the research team's findings into Claude to group them by task and flag patterns, then checked every theme against the report before acting on it.</li>
+<li><strong>Design changes.</strong> I used Claude to turn each finding into a set of possible fixes, then chose and refined them with the UI lead.</li>
+<li><strong>Competitor review.</strong> I used AI to map how Ola and Uber structure their main screens and booking flows, as a baseline for the three destination decision.</li>
+<li><strong>Microcopy.</strong> I generated variants for corporate switch labels and messaging prompts, then edited them for clarity with less tech-savvy riders in mind.</li>
 </ul>
 </section>
 
-<!-- outcome -->
-
 <section id="outcome" class="case-section">
 <h2>Outcome</h2>
-<p>
-The core booking flow reached near-perfect completion in testing, and messaging went from fewer than half completing to nearly all after one round of iteration. There are no booking or adoption numbers from a shipped release yet, and corporate booking is only now rolling out, so it hasn't been tested.
-</p>
+<p>The core booking flow reached near-perfect completion in testing, and messaging went from fewer than half completing to nearly all after one round of iteration. There are no booking or adoption numbers from a shipped release yet, and corporate booking is only now rolling out, so it hasn't been tested.</p>
 
-<p class="case-subhead">What I'd measure after launch</p>
+<h3>What I'd measure after launch</h3>
 <ul class="case-list">
-<li><strong>Share of bookings made in the app vs by phone.</strong> The core business goal.</li>
-<li><strong>First-booking completion for riders who used to call.</strong> Does the app work for phone-first users?</li>
+<li><strong>Share of bookings made in the app against by phone.</strong> The core business goal.</li>
+<li><strong>First booking completion for riders who used to call.</strong> Does the app work for phone-first users?</li>
 <li><strong>Menu feature usage, especially Booking History.</strong> Is the simpler main screen costing too much?</li>
 <li><strong>Corporate switch use and errors.</strong> Does one shared flow hold up for corporate riders?</li>
 </ul>
 </section>
 
-<!-- different -->
-
-<section id="different" class="case-section">
-<h2>Reflection</h2>
+<section id="reflection" class="case-section">
+<h2>What I'd do differently</h2>
 
 <ul class="case-list">
-<li><strong>Treat Booking History as its own finding.</strong> It was the weakest task, and it deserved a proper investigation and fix, not a line in a summary table.</li>
-<li><strong>Make safety opt-in, not a gate.</strong> Upfront requirements like a profile photo, date of birth and an emergency contact read as care to some riders, and as friction or a privacy concern to others, especially women asked for a photo. I'd make safety features easy to add later rather than required before first use.</li>
+<li><strong>Treat Booking History as its own finding.</strong> It was the weakest task, and it deserved its own investigation and fix.</li>
+<li><strong>Make safety features opt-in.</strong> Upfront requirements like a profile photo, date of birth and an emergency contact read as care to some riders, and as friction or a privacy concern to others, especially women asked for a photo. I'd make them easy to add after the first ride.</li>
 <li><strong>Test in a real booking context.</strong> Prototype testing showed what works on the screen; a live context would show what holds up on the street.</li>
 </ul>
 </section>
-
-<a href="index.html" class="primary-button case-back-cta">
-Back to Work
+<a class="next-case" href="sora-cloud.html">
+<span>
+<span class="label">Next case study</span>
+<span class="next-title">SoraCloud</span>
+<span class="next-sub">One console for two opposite users</span>
+</span>
+<span class="arrow" aria-hidden="true">→</span>
 </a>
 
 </div>
 
-</section>
-
 </main>
+
+<footer class="wrap site-footer">
+<small>© 2026 Shivi Ravisankar</small>
+<div class="footer-links">
+<a class="link" href="mailto:shiviravis@gmail.com">Email</a>
+<a class="link" href="https://www.linkedin.com/in/shivi-ravisankar-31b32a155/" target="_blank" rel="noopener">LinkedIn<span class="ext" aria-hidden="true">↗</span></a>
+</div>
+</footer>
+
+<script>
+/* contents: mark the section in view (colour only) */
+(function () {
+    const links = [...document.querySelectorAll(".case-toc a")];
+    const map = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (!e.isIntersecting) return;
+            links.forEach(a => a.removeAttribute("aria-current"));
+            const a = map.get(e.target.id);
+            if (a) a.setAttribute("aria-current", "true");
+        });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+})();
+</script>
 </body>
 </html>

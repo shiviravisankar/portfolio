@@ -3,70 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shivi Ravisankar — Lead UX Designer</title>
-<link href="https://fonts.googleapis.com/css2?family=Borel&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link href="assets/reset.css" rel="stylesheet">
+<title>Shivi Ravisankar, Lead UX Designer</title>
+<meta name="description" content="Shivi Ravisankar leads UX at Lollypop Design. Case studies from fintech, AI infrastructure and mobility.">
+<meta property="og:title" content="Shivi Ravisankar, Lead UX Designer">
+<meta property="og:description" content="Case studies from fintech, AI infrastructure and mobility.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FCFCFC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Borel&display=swap" rel="stylesheet">
 <link href="assets/style.css" rel="stylesheet">
 <script defer src="assets/script.js"></script>
 </head>
 <body>
-<main>
+
+<a class="skip-link" href="#work">Skip to work</a>
+
+<header class="wrap site-header">
+<a href="index.html" class="site-name">Shivi Ravisankar</a>
+<nav class="site-nav" aria-label="Main">
+<a class="link" href="#work">Work</a>
+<a class="link hide-sm" href="https://drive.google.com/file/d/1ebWpc-8r9xEQG02uYzrNscG5RLEkPtOK/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+<a class="link" href="mailto:shiviravis@gmail.com">Email</a>
+</nav>
+</header>
+
+<main class="wrap">
 
 <!-------------- hero -------------->
 
-<section class="hero">
-<div class="hero-left">
-<h2 class="handwriting">
-<span class="ghost">hello, i'm shivi</span>
-<span class="typed" id="handwriting1"></span>
-</h2>
+<section class="hero" data-enter>
+<div>
+<p class="handwriting" id="handwriting">
+<span class="sr-only">hello, i'm shivi</span>
+<span class="ghost" aria-hidden="true">hello, i'm shivi</span>
+<span class="typed" aria-hidden="true"></span>
+</p>
 
-<h1>
-Turning complexity into products people understand.
-</h1>
+<h1>Lead UX designer for enterprise products in fintech, healthcare and AI.</h1>
 
 <p class="intro">
-Working across enterprise products in AI,
-healthcare, telecom, mobility and fintech.
-I enjoy bringing clarity to ambiguity,
-aligning business goals, user needs and
-technology into products people actually use.
+Most of my work sits where a wrong default costs someone money, time or trust: advisers signing off AI-drafted reports, teams spending on GPUs, riders booking a cab in an app for the first time.
 </p>
 
 <div class="hero-actions">
-<a href="#work" class="primary-button">
-Work
-</a>
-<a href="https://drive.google.com/file/d/1ebWpc-8r9xEQG02uYzrNscG5RLEkPtOK/view?usp=sharing" target="_blank">
-Resume
-</a>
-<a
-href="https://www.linkedin.com/in/shivi-ravisankar-31b32a155/"
-target="_blank">
-LinkedIn
-</a>
+<a href="#work" class="button">See the case studies <span class="arrow" aria-hidden="true">→</span></a>
+<a class="link" href="https://www.linkedin.com/in/shivi-ravisankar-31b32a155/" target="_blank" rel="noopener">LinkedIn<span class="ext" aria-hidden="true">↗</span></a>
 </div>
 </div>
 
-<div class="hero-right">
-<div class="company">
-<p class="eyebrow">
-Currently
-</p>
-<h3>
-Leading UX @ Lollypop Design
-</h3>
+<aside class="hero-side" aria-label="Current role and clients">
+<div>
+<p class="label">Currently</p>
+<p class="now">Leading UX at Lollypop Design</p>
 </div>
-<div class="clients">
-<p class="eyebrow">
-Select Clients
-</p>
-
-<ul>
+<div>
+<p class="label">Selected clients</p>
+<ul class="client-list">
 <li>Tata Teleservices</li>
-<li>Axis Mutual Funds</li>
+<li>Axis Mutual Fund</li>
 <li>Peak XV</li>
 <li>Royal Enfield</li>
 <li>WWF</li>
@@ -75,225 +72,91 @@ Select Clients
 <li>Advisory AI</li>
 <li>Red Taxi</li>
 </ul>
-
 </div>
-</div>
+</aside>
 </section>
 
 <!-------------- work -------------->
 
-<section
-class="projects"
-id="work">
+<section class="work" id="work">
 
-<div class="section-heading">
-
-<h2>
-Work
-</h2>
-
+<div class="work-head">
+<h2>Case studies</h2>
 </div>
 
-<div class="project-grid">
+<div class="case-grid">
 
-<!-------------- sora cloud -------------->
-
-<article class="project">
-<a href="sora-cloud.html">
-<div class="project-image">
-<img
-src="assets/images/soracloud.png"
-alt="Sora Cloud">
+<a class="card" href="sora-cloud.html">
+<div class="card-media"><img src="assets/images/soracloud.png" alt="SoraCloud console" loading="lazy"></div>
+<div>
+<h3 class="card-title"><span>SoraCloud</span><span class="meta">AI infrastructure</span></h3>
+<p>One GPU console for a startup CTO and an enterprise data science lead, built on one interaction principle called depth on demand.</p>
 </div>
 </a>
 
-<div class="project-content">
-<h3>
-Sora Cloud
-</h3>
-<p>
-Helping define an AI workflow platform
-that unifies orchestration, model
-training and deployment into a
-single experience.
-</p>
+<a class="card" href="advisory-ai.html">
+<div class="card-media"><img src="assets/images/advisoryai.png" alt="Advisory AI dashboard" loading="lazy"></div>
+<div>
+<h3 class="card-title"><span>Advisory AI</span><span class="meta">Fintech</span></h3>
+<p>Turned an AI note taker into a meeting prep tool, with section by section approval so advisers keep every advice decision.</p>
 </div>
-</article>
-
-<!-------------- advisory -------------->
-
-<article class="project">
-
-<a href="advisory-ai.html">
-
-<div class="project-image">
-
-<img
-src="assets/images/advisoryai.png"
-alt="Advisory AI">
-
-</div>
-
 </a>
 
-<div class="project-content">
-
-<h3>
-Advisory AI
-</h3>
-
-<p>
-
-Designing AI-assisted workflows
-that help financial advisers
-automate documentation,
-notes and compliance.
-
-</p>
-
+<a class="card" href="red-taxi.html">
+<div class="card-media"><img src="assets/images/redtaxi.png" alt="Red Taxi booking app" loading="lazy"></div>
+<div>
+<h3 class="card-title"><span>Red Taxi</span><span class="meta">Mobility</span></h3>
+<p>Moved phone bookers into the app with a three destination main screen and one flow for personal and corporate rides.</p>
 </div>
-
-</article>
-
-<!-------------- red taxi -------------->
-
-<article class="project">
-
-<a href="red-taxi.html">
-
-<div class="project-image">
-
-<img
-src="assets/images/redtaxi.png"
-alt="Red Taxi">
-
-</div>
-
 </a>
 
-<div class="project-content">
-
-<h3>
-Red Taxi
-</h3>
-
-<p>
-
-Redesigning booking,
-tracking and payment
-experiences across a
-mobility platform.
-
-</p>
-
 </div>
 
-</article>
+<div class="more-grid">
 
-<!-------------- academy -------------->
-
-<article class="project">
-
-<a
-href="https://shiviravisankar.github.io/lollypop-academy-2526/"
-target="_blank">
-
-<div class="project-image">
-
-<img
-src="assets/images/academy.png"
-alt="Teaching UX">
-
+<div class="work-head">
+<h2>Teaching and code</h2>
 </div>
 
+<a class="card" href="https://shiviravisankar.github.io/lollypop-academy-2526/" target="_blank" rel="noopener">
+<div class="card-media"><img src="assets/images/academy.png" alt="Lollypop Academy course site" loading="lazy"></div>
+<div>
+<h3 class="card-title"><span>Teaching UX</span><span class="meta">Lollypop Academy ↗</span></h3>
+<p>Workshops and mentoring on product thinking for designers at Lollypop Academy.</p>
+</div>
 </a>
 
-<div class="project-content">
-
-<h3>
-Teaching UX
-</h3>
-
-<p>
-
-Helping designers build stronger
-product thinking through mentoring,
-workshops and practical learning.
-
-</p>
-
+<a class="card" href="https://github.com/shiviravisankar" target="_blank" rel="noopener">
+<div class="card-media"><img src="assets/images/code.png" alt="Creative coding experiments" loading="lazy"></div>
+<div>
+<h3 class="card-title"><span>Creative coding</span><span class="meta">GitHub ↗</span></h3>
+<p>Interaction, motion and generative experiments, built in code.</p>
 </div>
-
-</article>
-
-<!-------------- coding -------------->
-
-<article class="project">
-
-<a
-href="https://github.com/shiviravisankar"
-target="_blank">
-
-<div class="project-image">
-
-<img
-src="assets/images/code.png"
-alt="Creative Coding">
-
-</div>
-
 </a>
-
-<div class="project-content">
-
-<h3>
-Creative Coding
-</h3>
-
-<p>
-
-Exploring interaction design,
-motion and generative experiences
-through code.
-
-</p>
-
-</div>
-
-</article>
 
 </div>
 
 </section>
 
-<!-------------- footer -------------->
+<!-------------- contact -------------->
 
-<footer>
-<div class="footer-left">
-<h2>
-Helping teams move from ambiguity to action.
-</h2>
+<section class="contact" id="contact">
+<div>
+<h2>Building something regulated, technical or both? Write to me.</h2>
+<a class="email" href="mailto:shiviravis@gmail.com">shiviravis@gmail.com</a>
 </div>
-
-<div class="footer-right">
-<a
-href="https://drive.google.com/file/d/1ebWpc-8r9xEQG02uYzrNscG5RLEkPtOK/view?usp=sharing"
-target="_blank">
-Resume
-</a>
-
-<a
-href="https://www.linkedin.com/in/shivi-ravisankar-31b32a155/"
-target="_blank">
-LinkedIn
-</a>
-
-<a
-href="mailto:shiviravis@gmail.com">
-Email
-</a>
+<div class="contact-links">
+<a class="link" href="https://drive.google.com/file/d/1ebWpc-8r9xEQG02uYzrNscG5RLEkPtOK/view?usp=sharing" target="_blank" rel="noopener">Resume<span class="ext" aria-hidden="true">↗</span></a>
+<a class="link" href="https://www.linkedin.com/in/shivi-ravisankar-31b32a155/" target="_blank" rel="noopener">LinkedIn<span class="ext" aria-hidden="true">↗</span></a>
 </div>
-</footer>
+</section>
+
 </main>
+
+<footer class="wrap site-footer">
+<small>© 2026 Shivi Ravisankar</small>
+<small>Lead UX Designer</small>
+</footer>
+
 </body>
 </html>

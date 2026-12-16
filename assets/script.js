@@ -1,78 +1,33 @@
-/*------------- handwriting -------------*/
+/*------------- handwriting: types once, then the caret leaves -------------*/
 
-const text = "hello, i'm shivi";
-const element = document.getElementById("handwriting1");
+(function () {
+    const wrap = document.getElementById("handwriting");
+    if (!wrap) return;
 
-let index = 0;
-let deleting = false;
+    const target = wrap.querySelector(".typed");
+    const text = wrap.querySelector(".ghost").textContent;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function type() {
+    if (still) {
+        target.textContent = text;
+        wrap.classList.add("done");
+        return;
+    }
 
-if (!element) return;
+    let i = 0;
 
-if (!deleting) {
+    function step() {
+        i++;
+        target.textContent = text.slice(0, i);
 
-element.textContent = text.slice(0, index + 1);
-index++;
+        if (i >= text.length) {
+            setTimeout(() => wrap.classList.add("done"), 1600);
+            return;
+        }
 
-if (index === text.length) {
-deleting = true;
-setTimeout(type, 2200);
-return;
-}
+        const ch = text[i - 1];
+        setTimeout(step, ch === "," || ch === "'" ? 180 : 80);
+    }
 
-const character = text[index - 1];
-
-let delay = 90;
-
-if (character === "," || character === "'") {
-delay = 180;
-}
-
-setTimeout(type, delay);
-
-} else {
-
-element.textContent = text.slice(0, index - 1);
-index--;
-
-if (index === 0) {
-deleting = false;
-setTimeout(type, 600);
-return;
-}
-
-setTimeout(type, 45);
-
-}
-
-}
-
-window.addEventListener("load", () => {
-type();
-});
-
-/*------------- smooth scroll-------------*/
-
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-
-link.addEventListener("click", e => {
-
-const id = link.getAttribute("href");
-
-if (id === "#") return;
-
-const target = document.querySelector(id);
-
-if (!target) return;
-
-e.preventDefault();
-
-target.scrollIntoView({
-behavior: "smooth",
-block: "start"
-});
-
-});
-
-});
+    setTimeout(step, 450);
+})();
