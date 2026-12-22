@@ -4,16 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Advisory AI, a case study by Shivi Ravisankar</title>
-<meta name="description" content="How Shivi Ravisankar repositioned an AI note taker for financial advisers into a meeting prep tool with section level human approval.">
+<meta name="description" content="Advisory AI helps financial advisers prepare for client meetings and draft their paperwork, with the adviser approving every section.">
 <meta property="og:title" content="Advisory AI, a case study by Shivi Ravisankar">
-<meta property="og:description" content="How Shivi Ravisankar repositioned an AI note taker for financial advisers into a meeting prep tool with section level human approval.">
+<meta property="og:description" content="Advisory AI helps financial advisers prepare for client meetings and draft their paperwork, with the adviser approving every section.">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#FCFCFC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /*------------- tokens -------------*/
 
@@ -30,12 +28,12 @@
     --surface:#F3F3F2;
 
     --radius:12px;
-    --wrap:min(90vw, 1680px);
+    --wrap:min(90vw, 960px);
 
     --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
 
     --mono:"Geist Mono", ui-monospace, monospace;
-    --sans:"Switzer", -apple-system, BlinkMacSystemFont, sans-serif;
+    --sans:"Geist", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 /*------------- reset -------------*/
@@ -110,16 +108,6 @@ button
     margin:0 auto;
 }
 
-.sr-only
-{
-    position:absolute;
-    width:1px;
-    height:1px;
-    overflow:hidden;
-    clip:rect(0 0 0 0);
-    white-space:nowrap;
-}
-
 .skip-link
 {
     position:absolute;
@@ -166,11 +154,8 @@ p
     text-wrap:balance;
 }
 
-.label.accent,
-.hero-side .label,
 .case-nav .label,
-.next-case .label,
-.case-question .label
+.next-case .label
 {
     color:var(--accent);
 }
@@ -214,49 +199,6 @@ p
     color:var(--text-faint);
 }
 
-/*------------- button -------------*/
-
-.button
-{
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-    min-height:48px;
-    padding:0 22px;
-    border-radius:999px;
-    background:var(--text);
-    color:var(--bg);
-    font-family:var(--mono);
-    font-size:13px;
-    font-weight:500;
-    letter-spacing:.02em;
-    text-transform:uppercase;
-    transition:background-color 200ms var(--ease-out), transform 140ms var(--ease-out);
-}
-
-.button .arrow
-{
-    transition:transform 240ms var(--ease-out);
-}
-
-@media (hover:hover) and (pointer:fine)
-{
-    .button:hover
-    {
-        background:#2A2A2A;
-    }
-
-    .button:hover .arrow
-    {
-        transform:translateX(3px);
-    }
-}
-
-.button:active
-{
-    transform:scale(0.97);
-}
-
 /*------------- header -------------*/
 
 .site-header
@@ -266,7 +208,6 @@ p
     align-items:center;
     gap:24px;
     padding:20px 0;
-    border-bottom:1px solid var(--rule);
 }
 
 .site-name
@@ -361,15 +302,28 @@ p
     }
 }
 
+/*------------- big screens (iMac and up): scale the whole page so it isn't a thin strip -------------*/
+
+@media (min-width:1800px)
+{
+    html { zoom:1.2; }
+}
+
+@media (min-width:2400px)
+{
+    html { zoom:1.4; }
+}
+
 /*------------- case study layout -------------*/
 
 .case-layout
 {
     display:grid;
-    grid-template-columns:clamp(240px,18vw,300px) minmax(0,1fr);
-    gap:clamp(48px,6vw,112px);
+    /* same 200px label column as the homepage rows */
+    grid-template-columns:200px minmax(0,1fr);
+    gap:48px;
     align-items:start;
-    padding:clamp(48px,8vh,88px) 0 clamp(72px,10vh,120px);
+    padding:clamp(32px,7vh,72px) 0 clamp(72px,10vh,120px);
 }
 
 .case-nav
@@ -385,19 +339,20 @@ p
 
 .case-title
 {
-    font-size:clamp(34px,3.4vw,48px);
-    line-height:1;
-    letter-spacing:-0.05em;
-    margin-bottom:14px;
+    font-size:clamp(28px,2.6vw,34px);
+    font-weight:500;
+    line-height:1.1;
+    letter-spacing:-0.04em;
+    margin-bottom:12px;
 }
 
 .case-subtitle
 {
-    font-size:17px;
+    font-size:15px;
     line-height:1.45;
     letter-spacing:-0.015em;
     color:var(--text);
-    margin-bottom:40px;
+    margin-bottom:32px;
 }
 
 .case-meta
@@ -407,7 +362,7 @@ p
     border-top:1px solid var(--rule);
 }
 
-.case-meta p
+.case-meta p:not(.label)
 {
     font-size:14px;
     line-height:1.6;
@@ -475,7 +430,8 @@ p
     aspect-ratio:16 / 9;
     border-radius:var(--radius);
     overflow:hidden;
-    background:var(--image-bg);
+    border:1px solid var(--rule);
+    background:#FFFFFF;
     margin-bottom:clamp(56px,8vh,96px);
 }
 
@@ -496,10 +452,18 @@ p
     border-top:1px solid var(--rule);
 }
 
+/* the intro section sits right under the cover, so it needs no rule above it */
+.case-cover + .case-section
+{
+    border-top:0;
+    padding-top:0;
+}
+
 .case-section > h2
 {
-    font-size:clamp(26px,2.2vw,32px);
-    line-height:1.15;
+    font-size:clamp(22px,1.9vw,26px);
+    font-weight:500;
+    line-height:1.2;
     letter-spacing:-0.04em;
     max-width:24ch;
     margin-bottom:28px;
@@ -531,15 +495,6 @@ p
     color:var(--text);
 }
 
-.case-section .lead
-{
-    font-size:clamp(21px,1.8vw,26px);
-    line-height:1.45;
-    letter-spacing:-0.025em;
-    color:var(--text);
-    margin-bottom:32px;
-}
-
 .case-section h3
 {
     font-family:var(--mono);
@@ -549,184 +504,6 @@ p
     text-transform:uppercase;
     color:var(--text-faint);
     margin:40px 0 16px;
-}
-
-/*------------- question -------------*/
-
-.case-question
-{
-    margin:48px 0 0;
-    max-width:30ch;
-}
-
-.case-question .label
-{
-    margin-bottom:12px;
-}
-
-.case-question p
-{
-    font-size:clamp(24px,2.2vw,32px);
-    line-height:1.25;
-    letter-spacing:-0.035em;
-    color:var(--text);
-}
-
-/*------------- lists -------------*/
-
-.case-list
-{
-    display:flex;
-    flex-direction:column;
-    gap:14px;
-    margin:24px 0;
-}
-
-.case-list li
-{
-    position:relative;
-    padding-left:22px;
-    font-size:17px;
-    line-height:1.65;
-    color:var(--text-light);
-}
-
-.case-list li::before
-{
-    content:"";
-    position:absolute;
-    left:2px;
-    top:.8em;
-    width:5px;
-    height:5px;
-    border-radius:50%;
-    background:var(--rule-strong);
-}
-
-.case-source
-{
-    font-family:var(--mono);
-    font-size:12px;
-    color:var(--text-faint);
-}
-
-/*------------- numbered rules -------------*/
-
-.case-rules
-{
-    counter-reset:rule;
-    margin:32px 0;
-    border-bottom:1px solid var(--rule);
-}
-
-.case-rules li
-{
-    counter-increment:rule;
-    display:grid;
-    grid-template-columns:48px minmax(0,1fr);
-    gap:8px;
-    padding:20px 0;
-    border-top:1px solid var(--rule);
-    font-size:17px;
-    line-height:1.65;
-    color:var(--text-light);
-}
-
-.case-rules li::before
-{
-    content:counter(rule, decimal-leading-zero);
-    font-family:var(--mono);
-    font-size:12px;
-    line-height:2.4;
-    color:var(--text-faint);
-}
-
-.case-rules strong
-{
-    display:block;
-    font-size:18px;
-    letter-spacing:-0.02em;
-    margin-bottom:4px;
-}
-
-.case-closing
-{
-    font-size:clamp(20px,1.6vw,22px) !important;
-    line-height:1.45 !important;
-    letter-spacing:-0.025em;
-    color:var(--text) !important;
-    margin-top:32px;
-}
-
-/*------------- tables: rules only, no box -------------*/
-
-.case-table-wrap
-{
-    width:100%;
-    overflow-x:auto;
-    margin:32px 0;
-    -webkit-overflow-scrolling:touch;
-}
-
-.case-table
-{
-    width:100%;
-    min-width:600px;
-    border-collapse:collapse;
-    text-align:left;
-}
-
-.case-table th
-{
-    font-family:var(--mono);
-    font-size:12px;
-    font-weight:500;
-    letter-spacing:.08em;
-    text-transform:uppercase;
-    color:var(--text-faint);
-    padding:0 20px 12px 0;
-    border-bottom:1px solid var(--rule-strong);
-    white-space:nowrap;
-    vertical-align:bottom;
-}
-
-.case-table td
-{
-    font-size:15px;
-    line-height:1.55;
-    color:var(--text-light);
-    padding:16px 20px 16px 0;
-    vertical-align:top;
-    border-bottom:1px solid var(--rule);
-}
-
-.case-table td:first-child
-{
-    width:24%;
-    font-weight:500;
-    color:var(--text);
-}
-
-.case-table tr.is-chosen td
-{
-    color:var(--text);
-}
-
-.case-table .tag
-{
-    display:block;
-    margin-top:6px;
-    font-family:var(--mono);
-    font-size:11px;
-    font-weight:500;
-    letter-spacing:.08em;
-    text-transform:uppercase;
-    color:var(--text-faint);
-}
-
-.case-table tr.is-chosen .tag
-{
-    color:var(--accent);
 }
 
 /*------------- screens -------------*/
@@ -749,7 +526,8 @@ p
     aspect-ratio:4 / 3;
     border-radius:var(--radius);
     overflow:hidden;
-    background:var(--image-bg);
+    border:1px solid var(--rule);
+    background:#FFFFFF;
     margin-bottom:12px;
 }
 
@@ -789,10 +567,10 @@ p
 .next-case .next-title
 {
     display:block;
-    font-size:clamp(30px,3.2vw,48px);
+    font-size:clamp(24px,2.2vw,30px);
     font-weight:500;
-    line-height:1;
-    letter-spacing:-0.05em;
+    line-height:1.1;
+    letter-spacing:-0.04em;
     color:var(--text);
 }
 
@@ -868,14 +646,7 @@ p
         grid-template-columns:1fr;
     }
 
-    .case-rules li
-    {
-        grid-template-columns:36px minmax(0,1fr);
-    }
-
-    .case-section p,
-    .case-list li,
-    .case-rules li
+    .case-section p
     {
         font-size:16px;
     }
@@ -900,22 +671,18 @@ p
 <aside class="case-nav" aria-label="About this case study">
 <p class="label">Fintech · AI · Financial advice</p>
 <h1 class="case-title">Advisory AI</h1>
-<p class="case-subtitle">From recording meetings to preparing for them</p>
+<p class="case-subtitle">An AI assistant for financial advisers</p>
 
 <div class="case-meta">
-<p class="label">Role</p>
-<p>Sole UX designer, leading design end to end. I partnered with a lead visual designer who led the UI, and worked closely with the founder and development lead.</p>
+<p class="label">Team</p>
+<p>Me leading the project and UX, and a visual design lead who set the direction for the UI. We worked with the founder, the product manager and the development lead.</p>
 </div>
 
 <nav class="case-toc" aria-label="On this page">
-<a href="#context">Context</a>
-<a href="#tension">Users and tension</a>
-<a href="#reframing">Reframing the brief</a>
-<a href="#principle">The principle</a>
-<a href="#workflow">Across the workflow</a>
-<a href="#ai-process">AI in my process</a>
-<a href="#outcome">Outcome</a>
-<a href="#reflection">Reflection</a>
+<a href="#context">Overview</a>
+<a href="#reframing">Before the meeting, not just after</a>
+<a href="#workflow">Nothing goes out without the adviser</a>
+<a href="#outcome">Where it stands</a>
 </nav>
 </aside>
 
@@ -926,127 +693,19 @@ p
 </div>
 
 <section id="context" class="case-section">
-<h2>Context and goal</h2>
-<p class="lead">I repositioned an AI note taker into a tool that prepares advisers for what's next, and designed section level human approval so that predictive AI stays safe in a regulated domain.</p>
-<p>Advisory AI helps financial advisers and paraplanners cut the time they spend on meeting notes, letters and fact finds.</p>
-<p>That paperwork can't be shortened: record keeping rules for financial advice require it. So the value had to come from making the same work faster and better prepared.</p>
-<p><strong>What success looks like:</strong> advisers walk into every client meeting already briefed, and leave with a compliant first draft and clear next steps, while every advice decision stays theirs.</p>
-</section>
-
-<section id="tension" class="case-section">
-<h2>Users and the tension</h2>
-
-<div class="case-table-wrap">
-<table class="case-table">
-<thead>
-<tr><th>User</th><th>What they want</th><th>What breaks them</th></tr>
-</thead>
-<tbody>
-<tr>
-<td>Financial adviser</td>
-<td>Less admin, more time with clients, context before each meeting</td>
-<td>AI output that reads like settled advice they are accountable for</td>
-</tr>
-<tr>
-<td>Paraplanner</td>
-<td>Faster first drafts of letters, reports and fact finds</td>
-<td>Having to accept or rewrite a whole generated document</td>
-</tr>
-</tbody>
-</table>
-</div>
-
-<p><strong>The tension:</strong> advice is regulated. A weak meeting summary is an inconvenience; a weak suggestion about next steps is a compliance risk. The more the product looks ahead, the more it can be mistaken for the adviser's judgement.</p>
-
-<div class="case-question">
-<p class="label">The design question</p>
-<p>How do we show advisers what's coming while the decision stays with them?</p>
-</div>
+<p>Advisory AI helps financial advisers and paraplanners spend less time on meeting notes, letters and fact finds. The rules for financial advice require that paperwork, so it can't be skipped. The aim was to make it faster.</p>
 </section>
 
 <section id="reframing" class="case-section">
-<h2>Reframing the brief</h2>
-<p>The original brief was a tool that documents what already happened in a client meeting. I pushed to reposition it around what advisers need next.</p>
-
-<div class="case-table-wrap">
-<table class="case-table">
-<thead>
-<tr><th>Direction</th><th>What it solves</th><th>Why not</th></tr>
-</thead>
-<tbody>
-<tr>
-<td>Record the past<span class="tag">Original brief</span></td>
-<td>Faster notes and summaries</td>
-<td>Useful, but stops at the meeting; advisers still prep each call from scratch</td>
-</tr>
-<tr>
-<td>Auto generate next step advice</td>
-<td>Maximum time saved</td>
-<td>Predictive output reads as settled advice; too much regulatory risk</td>
-</tr>
-<tr class="is-chosen">
-<td>Prepare for what's next, adviser decides<span class="tag">Chosen</span></td>
-<td>Pre-meeting context, drafts and follow-ups, with the adviser in control</td>
-<td>Slower than full automation, by design</td>
-</tr>
-</tbody>
-</table>
-</div>
-
-<p>The chosen direction pulls together synced calendar context, prep notes and open items from earlier interactions before each meeting. I presented it directly to the founder and engineering team, and it shaped the product direction.</p>
-</section>
-
-<section id="principle" class="case-section">
-<h2>The principle: AI drafts, the adviser decides</h2>
-<p>Every AI suggestion needs adviser approval. Three rules made that workable at speed.</p>
-
-<ol class="case-rules">
-<li><div><strong>Approve section by section.</strong> Reports split into sections, each approved on its own. Advisers never accept or rewrite a whole document.</div></li>
-<li><div><strong>Edit with targeted prompts.</strong> Each section offers focused actions, like shortening it or simplifying its language.</div></li>
-<li><div><strong>Suggest, never require.</strong> Prep and follow-up suggestions are prompts the adviser can dismiss.</div></li>
-</ol>
-
-<p class="case-closing">In a regulated domain, the review step is what makes the automation trustworthy.</p>
+<h2>Before the meeting, not just after</h2>
+<p>The brief was a tool that writes up what happened in a client meeting. That's useful, but advisers still had to prepare for every meeting from scratch.</p>
+<p>We looked at three directions: only recording meetings, having the AI suggest next steps on its own, or helping advisers prepare and follow up while they make the calls. AI-generated advice was too risky in a regulated industry, so we went with the third. Before each meeting, the app pulls together the calendar, prep notes and open items from earlier conversations. We presented this to the founder and engineering team, and it became the product direction.</p>
 </section>
 
 <section id="workflow" class="case-section">
-<h2>Applying it across the adviser's workflow</h2>
-<p>The same checkpoint logic runs from meeting prep to follow-up.</p>
-
-<div class="case-table-wrap">
-<table class="case-table">
-<thead>
-<tr><th>Stage</th><th>What the AI does</th><th>Where the adviser stays in control</th></tr>
-</thead>
-<tbody>
-<tr>
-<td>Before the call</td>
-<td>The meetings dashboard surfaces generated prep prompts, such as revising a client feedback summary</td>
-<td>Each prompt can be dismissed</td>
-</tr>
-<tr>
-<td>Client history</td>
-<td>The meeting profile shows the last meeting date, notes and past documents</td>
-<td>Context only; nothing is generated as advice</td>
-</tr>
-<tr>
-<td>Report generation</td>
-<td>A filterable template library; upload source documents; a first draft in minutes</td>
-<td>The adviser picks the template and sources</td>
-</tr>
-<tr>
-<td>Section review</td>
-<td>The draft arrives in sections with targeted editing prompts</td>
-<td>Each section approved individually</td>
-</tr>
-<tr>
-<td>After the call</td>
-<td>Suggests next steps, like summarising decisions or sharing the report</td>
-<td>Offered as suggestions; nothing runs on its own</td>
-</tr>
-</tbody>
-</table>
-</div>
+<h2>Nothing goes out without the adviser</h2>
+<p>Advisers are responsible for any advice they give, so the AI only drafts. Reports come in sections, and the adviser approves each one separately, so nobody has to accept or rewrite a whole document. Each section has quick actions like shortening it or simplifying the language. Prep and follow-up suggestions can be dismissed. To see where a draft could read like advice, I generated weak and overconfident examples and designed the section review around them.</p>
+<p>The same idea runs through the rest of the app. The meetings dashboard shows prep suggestions. The client profile shows the last meeting, notes and past documents. To create a report, the adviser picks a template, uploads documents and gets a first draft in a few minutes. After the call, the app suggests next steps like sharing the report, but nothing runs by itself.</p>
 
 <div class="screens">
 <figure>
@@ -1068,45 +727,16 @@ p
 </div>
 </section>
 
-<section id="ai-process" class="case-section">
-<h2>How I used AI in my process</h2>
-<p>AI sped up the work around the design; the judgement calls on risk and trust stayed with me, the founder and engineering.</p>
-
-<ul class="case-list">
-<li><strong>Domain ramp-up.</strong> I used Claude to get up to speed on adviser workflows and record keeping expectations, then checked my understanding with the founder.</li>
-<li><strong>Realistic content.</strong> I generated sample meeting notes, fact finds and report sections so screens showed drafts that read like real adviser work.</li>
-<li><strong>Failure testing.</strong> I prompted for weak or overconfident outputs to see where generated text could read as advice, and designed the section review and editing prompts around those cases.</li>
-<li><strong>Prompt copy.</strong> I drafted variants of prep and next step prompts, then edited them so every one reads as a suggestion.</li>
-</ul>
-</section>
-
 <section id="outcome" class="case-section">
-<h2>Outcome and what I'd measure</h2>
-<p>I handed the design to the client after the design phase. The decisions were validated in review with the founder and engineering team; there is no post-launch usage data yet.</p>
-
-<h3>What I'd measure after launch</h3>
-<ul class="case-list">
-<li><strong>Admin time per client meeting:</strong> does prep plus drafting save adviser hours?</li>
-<li><strong>Section approval rate without edits:</strong> how often is the first draft good enough?</li>
-<li><strong>Prep prompt use against dismissal:</strong> do advisers find the predictive layer useful?</li>
-<li><strong>Compliance review flags on generated documents:</strong> does section level approval keep output safe?</li>
-</ul>
-</section>
-
-<section id="reflection" class="case-section">
-<h2>What I'd do differently</h2>
-
-<ul class="case-list">
-<li><strong>Test trust with real advisers, early.</strong> Review with the founder and engineers tested the logic. Watching advisers decide when to trust or correct a suggestion would test the experience, so I'd put the approval flow in front of them before handoff.</li>
-<li><strong>Map the checkpoints first.</strong> The key lesson was knowing where AI content needs a human checkpoint and where it doesn't. I'd make that map explicit from day one.</li>
-<li><strong>Own the speed trade-off openly.</strong> Section level review is slower than a single approval. I judged that worthwhile, and I'd measure it to confirm.</li>
-</ul>
+<h2>Where it stands</h2>
+<p>The designs were handed to the client after the design phase, and the founder and engineering team reviewed them.</p>
+<p>There are two things I'd do differently. We never tested the approval flow with real advisers, only in reviews with the founder and engineers. I'd want to see when advisers trust a suggestion and when they correct it. Approving section by section is also slower than approving once. I think it's worth it, but I'd want to measure that.</p>
 </section>
 <a class="next-case" href="red-taxi.html">
 <span>
 <span class="label">Next case study</span>
 <span class="next-title">Red Taxi</span>
-<span class="next-sub">Moving phone bookings to the app without losing phone riders</span>
+<span class="next-sub">Redesigning a cab app in Tamil Nadu</span>
 </span>
 <span class="arrow" aria-hidden="true">→</span>
 </a>

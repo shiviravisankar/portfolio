@@ -11,9 +11,7 @@
 <meta name="theme-color" content="#FCFCFC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /*------------- tokens -------------*/
 
@@ -30,12 +28,12 @@
     --surface:#F3F3F2;
 
     --radius:12px;
-    --wrap:min(90vw, 1680px);
+    --wrap:min(90vw, 960px);
 
     --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
 
     --mono:"Geist Mono", ui-monospace, monospace;
-    --sans:"Switzer", -apple-system, BlinkMacSystemFont, sans-serif;
+    --sans:"Geist", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 /*------------- reset -------------*/
@@ -110,16 +108,6 @@ button
     margin:0 auto;
 }
 
-.sr-only
-{
-    position:absolute;
-    width:1px;
-    height:1px;
-    overflow:hidden;
-    clip:rect(0 0 0 0);
-    white-space:nowrap;
-}
-
 .skip-link
 {
     position:absolute;
@@ -166,11 +154,8 @@ p
     text-wrap:balance;
 }
 
-.label.accent,
-.hero-side .label,
 .case-nav .label,
-.next-case .label,
-.case-question .label
+.next-case .label
 {
     color:var(--accent);
 }
@@ -214,49 +199,6 @@ p
     color:var(--text-faint);
 }
 
-/*------------- button -------------*/
-
-.button
-{
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-    min-height:48px;
-    padding:0 22px;
-    border-radius:999px;
-    background:var(--text);
-    color:var(--bg);
-    font-family:var(--mono);
-    font-size:13px;
-    font-weight:500;
-    letter-spacing:.02em;
-    text-transform:uppercase;
-    transition:background-color 200ms var(--ease-out), transform 140ms var(--ease-out);
-}
-
-.button .arrow
-{
-    transition:transform 240ms var(--ease-out);
-}
-
-@media (hover:hover) and (pointer:fine)
-{
-    .button:hover
-    {
-        background:#2A2A2A;
-    }
-
-    .button:hover .arrow
-    {
-        transform:translateX(3px);
-    }
-}
-
-.button:active
-{
-    transform:scale(0.97);
-}
-
 /*------------- header -------------*/
 
 .site-header
@@ -266,7 +208,6 @@ p
     align-items:center;
     gap:24px;
     padding:20px 0;
-    border-bottom:1px solid var(--rule);
 }
 
 .site-name
@@ -361,15 +302,28 @@ p
     }
 }
 
+/*------------- big screens (iMac and up): scale the whole page so it isn't a thin strip -------------*/
+
+@media (min-width:1800px)
+{
+    html { zoom:1.2; }
+}
+
+@media (min-width:2400px)
+{
+    html { zoom:1.4; }
+}
+
 /*------------- case study layout -------------*/
 
 .case-layout
 {
     display:grid;
-    grid-template-columns:clamp(240px,18vw,300px) minmax(0,1fr);
-    gap:clamp(48px,6vw,112px);
+    /* same 200px label column as the homepage rows */
+    grid-template-columns:200px minmax(0,1fr);
+    gap:48px;
     align-items:start;
-    padding:clamp(48px,8vh,88px) 0 clamp(72px,10vh,120px);
+    padding:clamp(32px,7vh,72px) 0 clamp(72px,10vh,120px);
 }
 
 .case-nav
@@ -385,19 +339,20 @@ p
 
 .case-title
 {
-    font-size:clamp(34px,3.4vw,48px);
-    line-height:1;
-    letter-spacing:-0.05em;
-    margin-bottom:14px;
+    font-size:clamp(28px,2.6vw,34px);
+    font-weight:500;
+    line-height:1.1;
+    letter-spacing:-0.04em;
+    margin-bottom:12px;
 }
 
 .case-subtitle
 {
-    font-size:17px;
+    font-size:15px;
     line-height:1.45;
     letter-spacing:-0.015em;
     color:var(--text);
-    margin-bottom:40px;
+    margin-bottom:32px;
 }
 
 .case-meta
@@ -407,7 +362,7 @@ p
     border-top:1px solid var(--rule);
 }
 
-.case-meta p
+.case-meta p:not(.label)
 {
     font-size:14px;
     line-height:1.6;
@@ -475,7 +430,8 @@ p
     aspect-ratio:16 / 9;
     border-radius:var(--radius);
     overflow:hidden;
-    background:var(--image-bg);
+    border:1px solid var(--rule);
+    background:#FFFFFF;
     margin-bottom:clamp(56px,8vh,96px);
 }
 
@@ -496,10 +452,18 @@ p
     border-top:1px solid var(--rule);
 }
 
+/* the intro section sits right under the cover, so it needs no rule above it */
+.case-cover + .case-section
+{
+    border-top:0;
+    padding-top:0;
+}
+
 .case-section > h2
 {
-    font-size:clamp(26px,2.2vw,32px);
-    line-height:1.15;
+    font-size:clamp(22px,1.9vw,26px);
+    font-weight:500;
+    line-height:1.2;
     letter-spacing:-0.04em;
     max-width:24ch;
     margin-bottom:28px;
@@ -531,15 +495,6 @@ p
     color:var(--text);
 }
 
-.case-section .lead
-{
-    font-size:clamp(21px,1.8vw,26px);
-    line-height:1.45;
-    letter-spacing:-0.025em;
-    color:var(--text);
-    margin-bottom:32px;
-}
-
 .case-section h3
 {
     font-family:var(--mono);
@@ -549,184 +504,6 @@ p
     text-transform:uppercase;
     color:var(--text-faint);
     margin:40px 0 16px;
-}
-
-/*------------- question -------------*/
-
-.case-question
-{
-    margin:48px 0 0;
-    max-width:30ch;
-}
-
-.case-question .label
-{
-    margin-bottom:12px;
-}
-
-.case-question p
-{
-    font-size:clamp(24px,2.2vw,32px);
-    line-height:1.25;
-    letter-spacing:-0.035em;
-    color:var(--text);
-}
-
-/*------------- lists -------------*/
-
-.case-list
-{
-    display:flex;
-    flex-direction:column;
-    gap:14px;
-    margin:24px 0;
-}
-
-.case-list li
-{
-    position:relative;
-    padding-left:22px;
-    font-size:17px;
-    line-height:1.65;
-    color:var(--text-light);
-}
-
-.case-list li::before
-{
-    content:"";
-    position:absolute;
-    left:2px;
-    top:.8em;
-    width:5px;
-    height:5px;
-    border-radius:50%;
-    background:var(--rule-strong);
-}
-
-.case-source
-{
-    font-family:var(--mono);
-    font-size:12px;
-    color:var(--text-faint);
-}
-
-/*------------- numbered rules -------------*/
-
-.case-rules
-{
-    counter-reset:rule;
-    margin:32px 0;
-    border-bottom:1px solid var(--rule);
-}
-
-.case-rules li
-{
-    counter-increment:rule;
-    display:grid;
-    grid-template-columns:48px minmax(0,1fr);
-    gap:8px;
-    padding:20px 0;
-    border-top:1px solid var(--rule);
-    font-size:17px;
-    line-height:1.65;
-    color:var(--text-light);
-}
-
-.case-rules li::before
-{
-    content:counter(rule, decimal-leading-zero);
-    font-family:var(--mono);
-    font-size:12px;
-    line-height:2.4;
-    color:var(--text-faint);
-}
-
-.case-rules strong
-{
-    display:block;
-    font-size:18px;
-    letter-spacing:-0.02em;
-    margin-bottom:4px;
-}
-
-.case-closing
-{
-    font-size:clamp(20px,1.6vw,22px) !important;
-    line-height:1.45 !important;
-    letter-spacing:-0.025em;
-    color:var(--text) !important;
-    margin-top:32px;
-}
-
-/*------------- tables: rules only, no box -------------*/
-
-.case-table-wrap
-{
-    width:100%;
-    overflow-x:auto;
-    margin:32px 0;
-    -webkit-overflow-scrolling:touch;
-}
-
-.case-table
-{
-    width:100%;
-    min-width:600px;
-    border-collapse:collapse;
-    text-align:left;
-}
-
-.case-table th
-{
-    font-family:var(--mono);
-    font-size:12px;
-    font-weight:500;
-    letter-spacing:.08em;
-    text-transform:uppercase;
-    color:var(--text-faint);
-    padding:0 20px 12px 0;
-    border-bottom:1px solid var(--rule-strong);
-    white-space:nowrap;
-    vertical-align:bottom;
-}
-
-.case-table td
-{
-    font-size:15px;
-    line-height:1.55;
-    color:var(--text-light);
-    padding:16px 20px 16px 0;
-    vertical-align:top;
-    border-bottom:1px solid var(--rule);
-}
-
-.case-table td:first-child
-{
-    width:24%;
-    font-weight:500;
-    color:var(--text);
-}
-
-.case-table tr.is-chosen td
-{
-    color:var(--text);
-}
-
-.case-table .tag
-{
-    display:block;
-    margin-top:6px;
-    font-family:var(--mono);
-    font-size:11px;
-    font-weight:500;
-    letter-spacing:.08em;
-    text-transform:uppercase;
-    color:var(--text-faint);
-}
-
-.case-table tr.is-chosen .tag
-{
-    color:var(--accent);
 }
 
 /*------------- screens -------------*/
@@ -749,7 +526,8 @@ p
     aspect-ratio:4 / 3;
     border-radius:var(--radius);
     overflow:hidden;
-    background:var(--image-bg);
+    border:1px solid var(--rule);
+    background:#FFFFFF;
     margin-bottom:12px;
 }
 
@@ -789,10 +567,10 @@ p
 .next-case .next-title
 {
     display:block;
-    font-size:clamp(30px,3.2vw,48px);
+    font-size:clamp(24px,2.2vw,30px);
     font-weight:500;
-    line-height:1;
-    letter-spacing:-0.05em;
+    line-height:1.1;
+    letter-spacing:-0.04em;
     color:var(--text);
 }
 
@@ -868,14 +646,7 @@ p
         grid-template-columns:1fr;
     }
 
-    .case-rules li
-    {
-        grid-template-columns:36px minmax(0,1fr);
-    }
-
-    .case-section p,
-    .case-list li,
-    .case-rules li
+    .case-section p
     {
         font-size:16px;
     }
@@ -904,7 +675,7 @@ p
 
 <div class="case-meta">
 <p class="label">Team</p>
-<p>Me on UX, a senior visual designer on UI, plus the PM and the engineering lead.</p>
+<p>Me leading the project and UX, a senior visual designer on UI, plus the PM and the engineering lead.</p>
 </div>
 
 <nav class="case-toc" aria-label="On this page">
@@ -963,12 +734,13 @@ p
 <h2>Where it stands</h2>
 <p>The designs were handed off before launch. SoraCloud is still in stealth, so there's no usage data yet.</p>
 <p>One open question is the extra clicks. They're fine for a CTO setting up once, but a data science lead uses the console every day, and we didn't test whether it slows them down. That's what I'd test first, along with having the console remember each person's usual level.</p>
+<p>I'd also design for things going wrong earlier: runs that fail or get stuck, GPU costs that run away, and Recipes that give poor results.</p>
 </section>
 <a class="next-case" href="advisory-ai.html">
 <span>
 <span class="label">Next case study</span>
 <span class="next-title">Advisory AI</span>
-<span class="next-sub">From recording meetings to preparing for them</span>
+<span class="next-sub">An AI assistant for financial advisers</span>
 </span>
 <span class="arrow" aria-hidden="true">→</span>
 </a>
