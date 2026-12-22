@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SoraCloud, a case study by Shivi Ravisankar</title>
-<meta name="description" content="How Shivi Ravisankar designed one GPU orchestration console for a startup CTO and an enterprise data science lead.">
+<meta name="description" content="SoraCloud is a dashboard for running AI on your own GPUs, built for both startup CTOs and data science leads at bigger companies.">
 <meta property="og:title" content="SoraCloud, a case study by Shivi Ravisankar">
-<meta property="og:description" content="How Shivi Ravisankar designed one GPU orchestration console for a startup CTO and an enterprise data science lead.">
+<meta property="og:description" content="SoraCloud is a dashboard for running AI on your own GPUs, built for both startup CTOs and data science leads at bigger companies.">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#FCFCFC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -900,22 +900,18 @@ p
 <aside class="case-nav" aria-label="About this case study">
 <p class="label">AI infrastructure · GPU orchestration</p>
 <h1 class="case-title">SoraCloud</h1>
-<p class="case-subtitle">One console for two opposite users</p>
+<p class="case-subtitle">A dashboard for running AI on your own GPUs</p>
 
 <div class="case-meta">
-<p class="label">Role</p>
-<p>Sole UX designer, leading design end to end. I partnered with a senior visual designer who led the UI, and worked closely with the product manager and engineering lead.</p>
+<p class="label">Team</p>
+<p>Me on UX, a senior visual designer on UI, plus the PM and the engineering lead.</p>
 </div>
 
 <nav class="case-toc" aria-label="On this page">
-<a href="#context">Context</a>
-<a href="#users">Users and tension</a>
-<a href="#options">Options</a>
-<a href="#principle">The principle</a>
-<a href="#craft">Across four surfaces</a>
-<a href="#ai">AI in my process</a>
-<a href="#outcome">Outcome</a>
-<a href="#reflection">Reflection</a>
+<a href="#context">Overview</a>
+<a href="#options">Why not two products?</a>
+<a href="#craft">What that looked like</a>
+<a href="#outcome">Where it stands</a>
 </nav>
 </aside>
 
@@ -926,129 +922,22 @@ p
 </div>
 
 <section id="context" class="case-section">
-<h2>Context and goal</h2>
-<p class="lead">I set a single interaction principle, depth on demand, that let one console serve a startup CTO and an enterprise data science lead without splitting the product.</p>
-<p>SoraCloud's bet is consolidation: orchestration, model training and deployment in one console, replacing the three or four tools teams juggle to run AI workloads on their own GPUs.</p>
-<p>That bet only works if the console wins both small teams and larger orgs from day one. For a startup with one product and one timeline, losing either segment shrinks the market the consolidation pitch depends on.</p>
-<p><strong>What success looks like:</strong> a startup CTO deploys a first model in a single session, with no docs and no support ticket. A data science lead sees utilisation, cost and allocation across teams, and acts on them in the console. Neither has to be sorted into a role to get there.</p>
-</section>
-
-<section id="users" class="case-section">
-<h2>Two users, opposite defaults</h2>
-<p>The same screens had to default to simple for one user and to full control for the other.</p>
-
-<div class="case-table-wrap">
-<table class="case-table">
-<thead>
-<tr><th>User</th><th>What they want</th><th>What breaks them</th></tr>
-</thead>
-<tbody>
-<tr>
-<td>Startup CTO</td>
-<td>Deploy a model without learning infrastructure</td>
-<td>Too many choices at setup. They stall before a first deploy.</td>
-</tr>
-<tr>
-<td>Data science lead, larger org</td>
-<td>Full visibility, cost control, cross team resource allocation</td>
-<td>A simplified UI that hides controls. They lose trust in the tool.</td>
-</tr>
-</tbody>
-</table>
-</div>
-
-<p><strong>The tension:</strong> simplify, and the data science lead loses control. Show everything, and the CTO stalls at setup.</p>
-
-<h3>How we knew</h3>
-<ul class="case-list">
-<li><strong>CTOs want a running model.</strong> In early conversations, GPU specs, regions and cluster config came up as blockers to getting a model running. <span class="case-source">Source: founder working sessions.</span></li>
-<li><strong>Data science leads won't adopt what they can't see.</strong> Their concerns centred on visibility, cost and who uses which machines across teams. A simplified console read as a toy. <span class="case-source">Source: founder sessions with the PM.</span></li>
-<li><strong>Existing tools pick one user.</strong> Infrastructure consoles exposed everything up front. Simpler deploy tools hid the controls larger orgs need. Nothing served both. <span class="case-source">Source: competitor teardown.</span></li>
-</ul>
+<p>SoraCloud wants to be the one place where teams run AI on their own GPUs. Right now most teams use three or four separate tools for this.</p>
+<p>It had to work for two kinds of users. Startup CTOs want to get a model running quickly, and questions about GPU specs and regions slow them down at setup. Data science leads at bigger companies need to see every machine, what it costs and which team is using it. A simplified view doesn't give them enough.</p>
 </section>
 
 <section id="options" class="case-section">
-<h2>Options explored</h2>
-<p>The founders started from a unified platform. My job was to work out how one product could hold both users. I weighed three ways to do it.</p>
-
-<div class="case-table-wrap">
-<table class="case-table">
-<thead>
-<tr><th>Option</th><th>What it solves</th><th>Why not</th></tr>
-</thead>
-<tbody>
-<tr>
-<td>Two products</td>
-<td>Each user gets a tailored tool</td>
-<td>Doubles the build for a startup on one timeline, and undercuts the consolidation pitch</td>
-</tr>
-<tr>
-<td>Role based views</td>
-<td>Tailored defaults inside one product</td>
-<td>Users must declare a role or experience level up front, and neither persona fits neatly into a box</td>
-</tr>
-<tr class="is-chosen">
-<td>One console, progressive depth<span class="tag">Chosen</span></td>
-<td>One product, simple defaults, depth reachable in place</td>
-<td>Risk: advanced users pay a small click cost to reach controls</td>
-</tr>
-</tbody>
-</table>
-</div>
-
-<p>I chose progressive depth because it removed the need to sort anyone, and kept every control in the product.</p>
-</section>
-
-<section id="principle" class="case-section">
-<h2>The principle: depth on demand</h2>
-<p>What someone opens decides what they see. Three rules made this concrete enough to apply to any screen.</p>
-
-<ol class="case-rules">
-<li><div><strong>Simple by default.</strong> Nothing asks the user to declare a role or expertise.</div></li>
-<li><div><strong>Depth stays in place.</strong> Advanced controls sit on the same screen, a couple of clicks away. There is no mode or product switch.</div></li>
-<li><div><strong>Actions follow intent.</strong> Controls that change state appear only when the user has picked something to act on.</div></li>
-</ol>
-
-<p class="case-closing">These rules gave the visual designer and engineering one test for every new screen: does it default simple, and is the depth one step away?</p>
+<h2>Why not two products?</h2>
+<p>We considered building two products, or asking people to pick "beginner" or "expert" at sign-up. Two products was too much for a startup to build. Most users don't fit cleanly into one group either, so a role picker wouldn't have worked well.</p>
+<p>We went with one console. Everything starts simple, and the advanced options are on the same screen, a click or two away.</p>
 </section>
 
 <section id="craft" class="case-section">
-<h2>Applying it across four surfaces</h2>
-<p>The same principle runs through setup, deployment, monitoring and workflow selection.</p>
-
-<div class="case-table-wrap">
-<table class="case-table">
-<thead>
-<tr><th>Surface</th><th>Default (CTO)</th><th>Depth on demand (DS lead)</th><th>Why</th></tr>
-</thead>
-<tbody>
-<tr>
-<td>Machine setup</td>
-<td>One install script and a token</td>
-<td>None needed</td>
-<td>Replaced a form for GPU specs, region and cluster config. Setup is where the CTO stalls.</td>
-</tr>
-<tr>
-<td>Deploy</td>
-<td>Simple mode: four fields</td>
-<td>Advanced adds model and deployment parameters. An autoscaling checkbox reveals instance counts and target utilisation.</td>
-<td>Three levels, each opened only by an explicit choice</td>
-</tr>
-<tr>
-<td>Machines table</td>
-<td>Read only, with filters</td>
-<td>Move, drain and remove appear when a row is selected</td>
-<td>Full visibility, with destructive actions kept off every row</td>
-</tr>
-<tr>
-<td>Recipes library</td>
-<td>Named workflows (PodScribe, AutoUnderwriter) bundling model, retrieval and components</td>
-<td>Components stay inspectable underneath</td>
-<td>A working result on day one for users who want an outcome</td>
-</tr>
-</tbody>
-</table>
-</div>
+<h2>What that looked like</h2>
+<p>Machine setup used to be a form asking for GPU type, region and cluster settings. We replaced it with one install script and a token, since setup was where CTOs got stuck.</p>
+<p>The deploy form has four fields. Advanced adds the model and deployment settings, and turning on autoscaling adds instance counts. Each level only shows up when someone asks for it.</p>
+<p>In the machines table, actions like move and remove only appear once you select a machine, so there are no delete buttons on every row.</p>
+<p>We also added Recipes, ready-made workflows like PodScribe and AutoUnderwriter, for people who want a working result. The parts are still visible underneath.</p>
 
 <div class="screens">
 <figure>
@@ -1070,38 +959,10 @@ p
 </div>
 </section>
 
-<section id="ai" class="case-section">
-<h2>How I used AI in my process</h2>
-<p>AI sped up the work around the design. Decisions and validation stayed with me, the PM and the engineering lead.</p>
-<ul class="case-list">
-<li><strong>Synthesis.</strong> I fed founder session notes into Claude to cluster needs by persona, then checked each cluster against the raw notes.</li>
-<li><strong>Competitor teardown.</strong> I used AI to map how existing GPU and MLOps consoles handle setup, deployment and monitoring, then verified the key flows hands on.</li>
-<li><strong>Stress testing the principle.</strong> I asked AI to argue against depth on demand from each persona's point of view, and took the risks it raised to the PM and engineering lead.</li>
-<li><strong>Content and edge cases.</strong> I generated field labels, helper text and error states for the deploy flow, then edited them for accuracy and tone.</li>
-<li><strong>Prototyping.</strong> I built a clickable deploy prototype, simple to advanced to autoscaling, to walk the team through each level before handoff.</li>
-</ul>
-</section>
-
 <section id="outcome" class="case-section">
-<h2>Outcome and what I'd measure</h2>
-<p>I handed off the full design before launch. The company is still in stealth, so there is no usage data yet.</p>
-
-<h3>What I'd measure after launch</h3>
-<ul class="case-list">
-<li><strong>Time to first deploy</strong> for new teams: does the simple path work for CTOs?</li>
-<li><strong>Share of deploys using Advanced or autoscaling:</strong> do power users find the depth?</li>
-<li><strong>Recipe to deployment rate:</strong> do Recipes deliver the day one result?</li>
-<li><strong>Setup related support requests:</strong> does the script and token flow hold up?</li>
-</ul>
-</section>
-
-<section id="reflection" class="case-section">
-<h2>What I'd do differently</h2>
-<ul class="case-list">
-<li><strong>Test the click cost.</strong> I'd validate with data science leads whether "a couple of clicks away" slows daily use, and consider remembering each user's last used depth.</li>
-<li><strong>Design AI failure states earlier.</strong> Failed or stuck runs, runaway GPU spend and Recipe output quality need as much care as the happy path.</li>
-<li><strong>Agree on metrics before handoff.</strong> Setting success targets with the founders would have given this work a post-launch story.</li>
-</ul>
+<h2>Where it stands</h2>
+<p>The designs were handed off before launch. SoraCloud is still in stealth, so there's no usage data yet.</p>
+<p>One open question is the extra clicks. They're fine for a CTO setting up once, but a data science lead uses the console every day, and we didn't test whether it slows them down. That's what I'd test first, along with having the console remember each person's usual level.</p>
 </section>
 <a class="next-case" href="advisory-ai.html">
 <span>
